@@ -24,6 +24,7 @@ dane/                 ← TU edytujesz treści, które się zmieniają
   ustawienia.js       nazwa, godzina, e-mail, biegi specjalne, grafik wolontariuszy
   wyniki.js           wyniki wszystkich biegów (pobierane z enduhub.com)
   aktualnosci.js      wpisy w aktualnościach
+  trasa.js            ślad pętli na mapie (współrzędne z GPX, pierwszy punkt = start i meta)
 
 assets/
   css/style.css       wszystkie style (kolory jako zmienne na górze pliku)
@@ -49,6 +50,7 @@ _archiwum/claude-design/           oryginalne pliki z Claude Design (tylko lokal
 | bieg świąteczny / specjalny           | `dane/ustawienia.js` → `biegiSpecjalne` |
 | pytania w FAQ                         | `faq.html` (każde pytanie to blok `<details>`) |
 | opis trasy, kroki „Pierwszy raz”      | `trasa.html`, `pierwszy-raz.html` |
+| ślad trasy na mapie                   | `dane/trasa.js` (lista `[szer, dł]`) |
 | pozycje w menu                        | `assets/js/wspolne.js` → `MENU` |
 | kolory, czcionki                      | `assets/css/style.css` → sekcja 1 (`:root`) |
 
@@ -79,8 +81,6 @@ Najbliższy bieg to ostatni bieg w `wyniki.js` + 7 dni.
 ## Do uzupełnienia
 
 - **Liczba wolontariuszy** przy biegach w `dane/wyniki.js` (opcjonalnie).
-- **Mapa**: paskowane pole `class="zdjecie"` w `trasa.html`.
-- **Dojazd**: `trasa.html`.
 
 ## Publikacja
 

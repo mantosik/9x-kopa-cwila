@@ -9,9 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="dane/ustawienia.js" defer></script>
   <script src="assets/js/wspolne.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+  <script src="dane/trasa.js" defer></script>
+  <script src="assets/js/strony/trasa.js" defer></script>
 </head>
 <body data-strona="trasa">
   <div id="naglowek"></div>
@@ -23,8 +27,7 @@
         <h1 class="tytul-strony">Dziewięć razy w górę, dziewięć w dół</h1>
       </div>
 
-      <!-- TODO: podmień na mapę (np. <iframe> z Google Maps / OpenStreetMap albo obrazek z assets/img/) -->
-      <div class="zdjecie mapa"><span>mapa trasy z zaznaczonym startem, metą i pętlą</span></div>
+      <div class="mapa" id="mapa" role="region" aria-label="Mapa trasy: pętla wokół Kopy Cwila, start i meta w tym samym miejscu"></div>
 
       <div class="siatka info-trasy">
         <div class="info">
@@ -41,7 +44,9 @@
         </div>
         <div class="info">
           <h2>Dojazd</h2>
-          <p>Szczegóły dojazdu komunikacją miejską i informacje o parkingu uzupełnimy wkrótce.</p>
+          <p>Metrem: stacja Ursynów, od stacji około 500 m truchtem.</p>
+          <p>Rowerem: jak najbardziej.</p>
+          <p>Samochodem: najbliższych miejsc parkingowych można szukać w rejonie ul. Koński Jar.</p>
         </div>
       </div>
 
