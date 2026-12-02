@@ -30,10 +30,11 @@ assets/
   css/style.css       wszystkie style (kolory jako zmienne na górze pliku)
   js/wspolne.js       menu, stopka, profil trasy, przeliczanie wyników
   js/strony/*.js      logika poszczególnych podstron
-  img/                favicon i zdjęcia (ostatni-bieg.jpg na stronie głównej)
+  img/                favicon, social-card.png (podgląd linku) i zdjęcia (ostatni-bieg.jpg na stronie głównej)
 
 narzedzia/
   pobierz-z-enduhub.mjs   pobiera wyniki z enduhub.com do dane/wyniki.js
+  social-card.html        źródło assets/img/social-card.png (polecenie do wygenerowania w środku)
 
 _archiwum/claude-design/           oryginalne pliki z Claude Design (tylko lokalnie, w .gitignore)
 ```
@@ -48,6 +49,7 @@ _archiwum/claude-design/           oryginalne pliki z Claude Design (tylko lokal
 | dodać aktualność                      | `dane/aktualnosci.js` – dopisz na górze listy |
 | e-mail, godzinę, nazwę biegu, link FB  | `dane/ustawienia.js` |
 | bieg świąteczny / specjalny           | `dane/ustawienia.js` → `biegiSpecjalne` |
+| obrazek podglądu linku (FB, Messenger) | `narzedzia/social-card.html`, potem wygeneruj PNG poleceniem z komentarza w pliku |
 | pytania w FAQ                         | `faq.html` (każde pytanie to blok `<details>`) |
 | opis trasy, kroki „Pierwszy raz”      | `trasa.html`, `pierwszy-raz.html` |
 | ślad trasy na mapie                   | `dane/trasa.js` (lista `[szer, dł]`) |
