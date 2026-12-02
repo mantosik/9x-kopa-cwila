@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const specjalne = U.biegiSpecjalne || {};
   const cykle = U.grandPrix || [];
 
-  // [tekst](adres) w opisach
+  // [tekst](adres) w nazwach i opisach
   const formatuj = (t) => esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 
   // Ostatnia data, którą warto pokazać (min. 8 tygodni do przodu)
@@ -38,17 +38,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const gp = wGP(iso);
     const odznaki = [
       k === 0 && '<span class="odznaka odznaka--najblizszy">Najbliższy</span>',
-      gp && `<a class="odznaka odznaka--gp" href="${esc(gp.cykl.regulamin || 'regulamin.html')}" title="${esc(gp.cykl.nazwa)}">GP ${gp.nr}/${gp.z}</a>`,
+      gp && `<span class="odznaka odznaka--gp" title="${esc(gp.cykl.nazwa)}">GP ${gp.nr}/${gp.z}</span>`,
     ].filter(Boolean).join('');
 
     miesiace[miesiace.length - 1].biegi.push(`
-      <div class="termin${sp ? '' : ' termin--zwykly'}${k === 0 ? ' termin--najblizszy' : ''}">
+      <div class="termin${sp?.nazwa ? '' : ' termin--zwykly'}${k === 0 ? ' termin--najblizszy' : ''}">
         <div class="termin__kiedy">
           <span class="termin__data">${S.formatData(data, false)}</span>
           <span class="termin__nr">Bieg #${d.nastepny.nr + k}</span>
         </div>
         <div class="termin__co">
-          <span class="termin__nazwa">${sp ? esc(sp.nazwa) : 'Zwykła niedziela'}${odznaki}</span>
+          <span class="termin__nazwa">${sp?.nazwa ? formatuj(sp.nazwa) : 'Zwykła niedziela'}${odznaki}</span>
           ${sp?.opis ? `<p class="termin__opis">${formatuj(sp.opis)}</p>` : ''}
         </div>
       </div>`);

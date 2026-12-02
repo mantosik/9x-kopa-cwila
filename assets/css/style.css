@@ -547,7 +547,7 @@ a.tabela__wiersz:hover { background: var(--hover-wiersz); color: inherit; }
 .termin--zwykly .termin__nazwa { font-weight: 500; color: var(--szary); }
 .termin--najblizszy { background: var(--blady); border-radius: var(--promien); border-top-color: transparent; padding: 16px; margin: 0 -16px; }
 .termin--najblizszy + .termin { border-top-color: transparent; }
-.odznaka--gp { background: var(--ciemny); color: var(--tlo); text-decoration: none; }
+.odznaka--gp { background: var(--ciemny); color: var(--tlo); }
 .odznaka--najblizszy { background: var(--zielony); color: var(--bialy); }
 @media (max-width: 520px) { .termin { grid-template-columns: 84px minmax(0, 1fr); gap: 4px 14px; } }
 
