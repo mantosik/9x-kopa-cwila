@@ -530,6 +530,7 @@ a.tabela__wiersz:hover { background: var(--hover-wiersz); color: inherit; }
 
 /* ---------- 9f. Aktualności ---------- */
 .artykul { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--linia); padding: 28px 0; }
+.artykul .tekst { white-space: pre-line; }
 .artykul h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
 
 /* ---------- 9g. FAQ ---------- */

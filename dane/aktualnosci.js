@@ -1,12 +1,27 @@
 // Aktualności – najnowsze na górze.
 // "zajawka" to krótki tekst na stronę główną, "tresc" to pełny tekst na stronie Aktualności.
+// W "tresc": **pogrubienie**, [tekst linku](adres).
 
 window.AKTUALNOSCI = [
   {
     data: '2026-11-29',
-    tytul: 'Bieg #8: rekordowe 23 osoby na mecie',
-    zajawka: 'Dziękujemy wszystkim biegaczom i wolontariuszom. Pełne wyniki są już w serwisie.',
-    tresc: 'Na start przyszły 23 osoby – najwięcej w historii biegu. Dziękujemy wolontariuszom, bez których ten bieg by się nie odbył. Wyniki znajdziecie w zakładce Wyniki.',
+    tytul: 'Bieg #8: Rekordy, rekordy, rekordy!!!',
+    zajawka: 'Nowy rekord frekwencji – 23 osoby – oraz nowe rekordy trasy kobiet i mężczyzn.',
+    tresc: 'Nowy rekord frekwencji – 23 osoby 😎\n'
+      + 'Nowy rekord trasy kobiet – Magdalena Perchaluk 24:56 🔥\n'
+      + 'Nowy rekord trasy mężczyzn – Łukasz Naczas 20:27 🔥\n\n'
+      + 'Na „Kopie” debiutowali: Dorota Ewa Kierasińska, Katrin Be, Gosia Antosik, Monika Wasilewicz, Przemek Słomiński, Kamil Kwiatkowski, Wojtek Pąprowicz, Sławomir Reda, Łukasz Kuciński.\n\n'
+      + 'Wolontariat: Marek Nowak 📢📷\n\n'
+      + 'Pierwsza trójka dziewczyn 🏆\n'
+      + '🥇 Magdalena Perchaluk (24:56) – rekord trasy! 🔝\n'
+      + '🥈 Monika Chmiel (26:18)\n'
+      + '🥉 Dorota Ewa Kierasińska (29:30)\n\n'
+      + 'Pierwsza trójka chłopaków 🏆\n'
+      + '🥇 Łukasz Naczas (20:27) – rekord trasy! 🔝\n'
+      + '🥈 Przemek Słomiński (20:54)\n'
+      + '🥉 Marek Primik (21:26)\n\n'
+      + 'Kto ma ochotę na kolejną rundę? Widzimy się za tydzień – w niedzielę 6 grudnia o 11:00! **Edycja Mikołajkowa** – dodatkowa klasyfikacja dla biegnących w czapkach Mikołaja 🤶\n\n'
+      + '[Pełne wyniki biegu #8](wyniki.html#bieg-8)',
   },
   {
     data: '2026-11-24',
@@ -34,5 +49,126 @@ window.AKTUALNOSCI = [
     tytul: 'Szukamy wolontariuszy: zdjęcia i biuro zawodów',
     zajawka: 'Przydadzą się dwie osoby: jedna do zdjęć, druga do biura zawodów.',
     tresc: 'Oprócz biegaczy zapraszamy również wolontariuszy do pomocy przy organizacji biegu. Optymalnie przydałyby się dwie osoby: jedna do zdjęć, druga do ogarnięcia biura zawodów. Zapewniamy ciepłą herbatę, mały poczęstunek oraz gorącą atmosferę!',
+  },
+  {
+    data: '2026-11-22',
+    tytul: 'Bieg #7: nowy rekord trasy kobiet',
+    zajawka: 'Drugi najlepszy wynik frekwencyjny – 13 uczestników – i nowy rekord trasy kobiet: Monika Chmiel, 25:57.',
+    tresc: 'Drugi najlepszy wynik frekwencyjny – 13 uczestników 😎 oraz nowy rekord trasy kobiet – **Monika Chmiel: 25:57** 🔥\n\n'
+      + 'Na „Kopie” debiutowało Marków dwóch 😉 – Marek Primik i Marek Nowak.\n\n'
+      + 'Pierwsza trójka chłopaków 🏆\n'
+      + '🥇 Marek Primik (21:27)\n'
+      + '🥈 Darek Knychas (24:01)\n'
+      + '🥉 Tomasz Czechoski (24:45)\n\n'
+      + 'Pierwsza trójka dziewczyn 🏆\n'
+      + '🥇 Monika Chmiel (25:57) – rekord trasy!\n'
+      + '🥈 Magdalena Perchaluk (26:33)\n'
+      + '🥉 Angela Kołowiecka (30:54)\n\n'
+      + 'Rekord trasy: Łukasz Naczas – 20:31 (15.11.2026).\n\n'
+      + 'Wolontariat: Krzysztof Przybysz 📔📢\n'
+      + 'Foto: RunFoto 📷\n\n'
+      + 'Kto ma ochotę na kolejną rundę? Widzimy się za tydzień – w niedzielę 29 listopada o 11:00! 💪💪\n\n'
+      + '[Pełne wyniki biegu #7](wyniki.html#bieg-7)',
+  },
+  {
+    data: '2026-11-15',
+    tytul: 'Bieg #6: Rekordy, rekordy, rekordy!!!',
+    zajawka: 'Nowy rekord frekwencji – 19 osób – oraz nowe rekordy trasy mężczyzn i kobiet.',
+    tresc: '**Nowy rekord frekwencji** – 19 osób 😎\n'
+      + 'Nowy rekord trasy mężczyzn – **Łukasz Naczas: 20:31** 🔥\n'
+      + 'Nowy rekord trasy kobiet – **Monika Chmiel: 26:16** 🔥\n\n'
+      + 'Na „Kopie” debiutowali: Magdalena Perchaluk, Mariola Kozłowska, Joanna Szymor, Urszula Olczak, Barbara Tukendorf, Łukasz Naczas, Kamil Tenderenda, Tomasz Czechoski, Adam Dąbrowski, Adam Wołkowycki, Witold Olczak.\n\n'
+      + 'Pierwsza trójka chłopaków 🏆\n'
+      + '🥇 Łukasz Naczas (20:31)\n'
+      + '🥈 Darek Knychas (23:25)\n'
+      + '🥉 Kamil Tenderenda (24:13)\n\n'
+      + 'Pierwsza trójka dziewczyn 🏆\n'
+      + '🥇 Monika Chmiel (26:16)\n'
+      + '🥈 Magdalena Perchaluk (27:17)\n'
+      + '🥉 Mariola Kozłowska (27:34)\n\n'
+      + 'Wolontariat: Jola Dąbrowska 📔🥣🍰\n\n'
+      + 'Kto ma ochotę na kolejną rundę? Widzimy się za tydzień – w niedzielę 22 listopada o 11:00! 💪💪\n\n'
+      + '[Pełne wyniki biegu #6](wyniki.html#bieg-6)',
+  },
+  {
+    data: '2026-11-08',
+    tytul: 'Bieg #5: wyrównany rekord frekwencji',
+    zajawka: 'Wyrównany rekord frekwencji – 11 osób – i nowy rekord trasy kobiet: Monika Chmiel, 26:36.',
+    tresc: 'Wyrównany rekord frekwencji – 11 osób 😎 oraz nowy rekord trasy kobiet – Monika Chmiel: 26:36 🔥\n\n'
+      + 'Na „Kopie” debiutowali: Monika Chmiel, Angela Kołowiecka, Karolina Kundys, Marek Stokowski, Igor Niewiadomski.\n\n'
+      + 'Pierwsza trójka chłopaków 🏆\n'
+      + '🥇 Maciej Grochowski (21:53)\n'
+      + '🥈 Darek Knychas (23:49)\n'
+      + '🥉 Tadeusz Głupczyk (25:03)\n\n'
+      + 'Pierwsza trójka dziewczyn 🏆\n'
+      + '🥇 Monika Chmiel (26:36)\n'
+      + '🥈 Karolina Rybarska (33:57)\n'
+      + '🥉 Angela Kołowiecka (40:48) ex aequo\n'
+      + '🥉 Karolina Kundys (40:48) ex aequo\n\n'
+      + 'Kto ma ochotę na kolejną rundę? Widzimy się za tydzień – w niedzielę 15 listopada o 11:00! 💪💪💪\n\n'
+      + '[Pełne wyniki biegu #5](wyniki.html#bieg-5)',
+  },
+  {
+    data: '2026-10-25',
+    tytul: 'Bieg #4: rekord frekwencji',
+    zajawka: 'Rekord frekwencji – 11 osób – i nowy rekord trasy dziewczyn: Zuzanna Sikora, 29:55.',
+    tresc: 'Rekord frekwencji – 11 osób 😎 oraz nowy rekord trasy dziewczyn – Zuzanna Sikora: 29:55 🔥\n\n'
+      + 'Na „Kopie” debiutowali: Jakub Aksamit, Patryk Rychlewicz, Jakub Jarząbek, Paulina Jurczak, Sławomir Kurzawa.\n\n'
+      + 'Pierwsza trójka chłopaków 🏆\n'
+      + '🥇 Jakub Aksamit (22:18)\n'
+      + '🥈 Patryk Rychlewicz (22:42)\n'
+      + '🥉 Darek Knychas (23:55)\n\n'
+      + 'Pierwsza trójka dziewczyn 🏆\n'
+      + '🥇 Zuzanna Sikora (29:55)\n'
+      + '🥈 Karolina Rybarska (33:07)\n'
+      + '🥉 Paulina Jurczak (36:42)\n\n'
+      + 'Kto ma ochotę na kolejną rundę? Widzimy się za 2 tygodnie – w niedzielę 8 listopada o 11:00! 💪💪💪\n\n'
+      + '[Pełne wyniki biegu #4](wyniki.html#bieg-4)',
+  },
+  {
+    data: '2026-10-18',
+    tytul: 'Bieg #3: dwa rekordy trasy',
+    zajawka: 'Pogoda jak na zamówienie i dwa nowe rekordy trasy: Maciej Grochowski (20:55) i Karolina Rybarska (31:55).',
+    tresc: 'Pogoda jak na zamówienie – podbiegi zaliczone 😎💪\n\n'
+      + 'Do tego padły dwa rekordy trasy! 🔥\n'
+      + '🏆 Chłopaki: Maciej Grochowski – 20:55\n'
+      + '🏆 Dziewczyny: Karolina Rybarska – 31:55\n\n'
+      + 'Na Kopie debiutował Tadeusz Głupczyk – czyli siostrzana Herbatka u Tadka, czyli Bieg do Herbacianego Domku 🙃\n\n'
+      + 'Pierwsza trójka chłopaków 🏆\n'
+      + '🥇 Maciej Grochowski (20:55)\n'
+      + '🥈 Darek Knychas (24:01)\n'
+      + '🥉 Tadeusz Głupczyk (25:40)\n\n'
+      + 'Pierwsza dziewczyna 🏆\n'
+      + '🥇 Karolina Rybarska (31:55)\n\n'
+      + 'Kto ma ochotę na kolejną rundę? Widzimy się w następną niedzielę o 11:00! 💪💪💪\n\n'
+      + '[Pełne wyniki biegu #3](wyniki.html#bieg-3)',
+  },
+  {
+    data: '2026-10-11',
+    tytul: 'Bieg #2: frekwencja podwojona',
+    zajawka: 'Frekwencja podwojona w porównaniu do pierwszego biegu – 6 osób na mecie.',
+    tresc: 'Frekwencja podwojona w porównaniu do pierwszego biegu 🤩😉\n\n'
+      + 'Pierwsza trójka chłopaków 🏆\n'
+      + '🥇 Darek Knychas (24:45)\n'
+      + '🥈 Arkadiusz Klimek (25:38)\n'
+      + '🥉 Dominik Knychas (28:29)\n\n'
+      + 'Pierwsza dwójka dziewczyn 🏆\n'
+      + '🥇 Zuzanna Sikora (34:09)\n'
+      + '🥈 Karolina Rybarska (34:10)\n\n'
+      + 'Kto ma ochotę na kolejną rundę? Widzimy się w następną niedzielę o 11:00! 💪💪💪\n\n'
+      + '[Pełne wyniki biegu #2](wyniki.html#bieg-2)',
+  },
+  {
+    data: '2026-10-04',
+    tytul: 'Bieg #1: pierwsze koty za płoty',
+    zajawka: 'Kopa Cwila zdobyta! No dobra… 9 razy zdobyta.',
+    tresc: 'Pierwsze koty za płoty, czyli Kopa Cwila zdobyta! 😎 No dobra… 9 razy zdobyta 😉\n\n'
+      + 'Pierwsza trójka dziś 🏆\n'
+      + '🥇 Darek Knychas (25:16)\n'
+      + '🥈 Dominik Knychas (29:58)\n'
+      + '🥉 Karolina Rybarska (33:09)\n\n'
+      + 'Wolontariat: Justyna Borowska\n\n'
+      + 'A kto ma ochotę na kolejną rundę? Widzimy się w następną niedzielę o 11:00! 💪💪💪\n\n'
+      + '[Pełne wyniki biegu #1](wyniki.html#bieg-1)',
   },
 ];
