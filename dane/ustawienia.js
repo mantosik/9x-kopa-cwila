@@ -30,4 +30,8 @@ window.USTAWIENIA = {
   //   { rola: 'Zdjęcia', opis: 'Kilka zdjęć do aktualności i mediów.', potrzeba: 1, zapisani: 0 },
   // potrzeba = ile osób potrzebujemy, zapisani = ile osób już jest.
   wolontariat: [],
+
+  // Do tej daty (włącznie) strona główna nie pisze "Szukamy wolontariuszy",
+  // tylko "Póki co zwykła niedziela". Puste = zawsze szukamy.
+  bezNaboruDo: '2026-12-13',
 };

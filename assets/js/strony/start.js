@@ -5,11 +5,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const d = S.przygotujDane();
 
   // Najbliższe edycje (5 kolejnych niedziel)
+  const bezNaboru = U.bezNaboruDo && S.naISO(Date.now()) <= U.bezNaboruDo;
   const edycje = [0, 1, 2, 3, 4].map((k) => {
     const nr = d.nastepny.nr + k;
     const data = d.nastepny.data + k * 7 * S.DZIEN;
     const specjalny = U.biegiSpecjalne[S.naISO(data)];
-    const uwaga = specjalny || (k === 0 ? S.opisWolontariatu() : 'Szukamy wolontariuszy');
+    const uwaga = specjalny || (bezNaboru ? 'Póki co zwykła niedziela' : k === 0 ? S.opisWolontariatu() : 'Szukamy wolontariuszy');
     return `
       <div class="edycja${k === 0 ? ' edycja--najblizsza' : ''}">
         <span class="edycja__nr">Bieg #${nr}</span>
