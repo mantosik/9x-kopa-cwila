@@ -19,7 +19,7 @@ window.USTAWIENIA = {
   biegiSpecjalne: {
     '2026-12-06': { nazwa: 'Edycja Mikołajkowa', opis: 'Dodatkowa klasyfikacja dla biegnących w czapkach Mikołaja: po 3 osoby wśród dziewczyn i chłopaków. Klasyfikacje nie dublują się – nagrodzimy aż 12 osób! Brody nie są obowiązkowe.' },
     '2026-12-13': { opis: 'Na razie, chociaż na Kopie nigdy nic nie wiadomo.' },
-    '2026-12-20': { nazwa: 'Edycja Świąteczna · start [Zimowego Grand Prix](regulamin.html#grand-prix)', opis: 'Pierwszy bieg [Zimowego Grand Prix](regulamin.html#grand-prix).' },
+    '2026-12-20': { nazwa: 'Edycja Świąteczna · start Zimowego Grand Prix', opis: 'Pierwszy bieg [Zimowego Grand Prix](regulamin.html#grand-prix).' },
     '2026-12-27': { nazwa: 'Edycja Sylwestrowa', opis: 'Można już zacząć świętowanie, ale najpierw 9 podbiegów!' },
     '2027-01-03': { nazwa: 'Edycja Noworoczna', opis: 'Nowy rok, nowe postanowienia i ta sama Kopa.' },
     '2027-02-14': { nazwa: 'Edycja Walentynkowa', opis: 'Dodatkowa klasyfikacja dla biegających par – formalnych i nieformalnych! Już możecie rozglądać się za partnerem lub partnerką.' },
