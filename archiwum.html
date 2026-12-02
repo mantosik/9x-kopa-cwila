@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archiwum · Górskie 5km</title>
+  <meta name="description" content="Lista wszystkich biegów Górskie 5km z liczbą uczestników i zwycięzcami.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="dane/ustawienia.js" defer></script>
+  <script src="dane/wyniki.js" defer></script>
+  <script src="assets/js/wspolne.js" defer></script>
+  <script src="assets/js/strony/archiwum.js" defer></script>
+</head>
+<body data-strona="archiwum">
+  <div id="naglowek"></div>
+
+  <main>
+    <section class="kontener strona">
+      <div class="strona__intro">
+        <span class="etykieta">Archiwum</span>
+        <h1 class="tytul-strony">Wszystkie biegi</h1>
+      </div>
+      <div class="podsumowanie" id="podsumowanie"></div>
+      <div class="tabela tabela--archiwum">
+        <div class="tabela__wnetrze">
+          <div class="tabela__wiersz tabela__wiersz--naglowek">
+            <span>Bieg</span><span>Data</span><span>Biegaczy</span><span>Wolontariuszy</span><span>Pierwsza kobieta</span><span>Pierwszy mężczyzna</span>
+          </div>
+          <div id="lista-biegow"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="stopka"></div>
+</body>
+</html>

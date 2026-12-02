@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wyniki · Górskie 5km</title>
+  <meta name="description" content="Wyniki biegów, rankingi wszech czasów biegu Górskie 5km na Kopie Cwila.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="dane/ustawienia.js" defer></script>
+  <script src="dane/wyniki.js" defer></script>
+  <script src="assets/js/wspolne.js" defer></script>
+  <script src="assets/js/strony/wyniki.js" defer></script>
+</head>
+<body data-strona="wyniki">
+  <div id="naglowek"></div>
+
+  <main>
+    <section class="kontener strona">
+      <div class="strona__intro">
+        <span class="etykieta">Wyniki</span>
+        <h1 class="tytul-strony" id="tytul"></h1>
+      </div>
+
+      <div class="pigulki zakladki" role="tablist">
+        <a href="#bieg" class="pigulka" role="tab" data-zakladka="bieg">Wyniki biegu</a>
+        <a href="#rankingi" class="pigulka" role="tab" data-zakladka="rankingi">Rankingi</a>
+      </div>
+
+      <!-- Zakładka: wyniki jednego biegu -->
+      <div class="panel" id="panel-bieg" role="tabpanel" hidden>
+        <div class="bieg-pasek">
+          <div class="bieg-pasek__data">
+            <span id="bieg-data"></span>
+            <span>Czasy zgłaszane przez uczestników (pomiar indywidualny). <a id="bieg-zrodlo" target="_blank" rel="noopener">Wyniki na enduhub</a></span>
+          </div>
+          <div class="bieg-pasek__nawigacja">
+            <button class="przycisk przycisk--maly" id="poprzedni">← Poprzedni</button>
+            <button class="przycisk przycisk--maly" id="nastepny">Następny →</button>
+          </div>
+        </div>
+        <div class="siatka statystyki" id="bieg-statystyki"></div>
+        <div class="filtry">
+          <input type="search" class="szukaj" id="szukaj" placeholder="Szukaj po nazwisku lub klubie" aria-label="Szukaj po nazwisku lub klubie">
+          <div class="pigulki" id="filtr-plec">
+            <button class="pigulka pigulka--filtr pigulka--aktywna" data-plec="wszyscy">Wszyscy</button>
+            <button class="pigulka pigulka--filtr" data-plec="k">Kobiety</button>
+            <button class="pigulka pigulka--filtr" data-plec="m">Mężczyźni</button>
+          </div>
+        </div>
+        <div class="tabela tabela--wyniki">
+          <div class="tabela__wnetrze">
+            <div class="tabela__wiersz tabela__wiersz--naglowek">
+              <span>Poz.</span><span>Zawodnik</span><span>Czas</span><span>Biegi</span><span></span>
+            </div>
+            <div id="bieg-wyniki"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zakładka: rankingi wszech czasów -->
+      <div class="panel" id="panel-rankingi" role="tabpanel" hidden>
+        <div class="siatka rekordy-trasy" id="rekordy-trasy"></div>
+        <div class="siatka rankingi" id="rankingi"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="stopka"></div>
+</body>
+</html>

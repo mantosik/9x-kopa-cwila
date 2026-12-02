@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Górskie 5km · 9 × Kopa Cwila</title>
+  <meta name="description" content="Darmowy bieg towarzyski na 5 km w każdą niedzielę o 11:00 na Kopie Cwila w Warszawie. Bez wcześniejszych zapisów, z indywidualnym pomiarem czasu.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="dane/ustawienia.js" defer></script>
+  <script src="dane/wyniki.js" defer></script>
+  <script src="dane/aktualnosci.js" defer></script>
+  <script src="assets/js/wspolne.js" defer></script>
+  <script src="assets/js/strony/start.js" defer></script>
+</head>
+<body data-strona="index">
+  <div id="naglowek"></div>
+
+  <main>
+    <section class="hero">
+      <div class="kontener hero__wnetrze">
+        <div class="hero__tytul">
+          <span class="hero__9x" aria-hidden="true">9×</span>
+          <h1>Kopa Cwila</h1>
+        </div>
+        <div class="hero__dol">
+          <p class="hero__opis">Darmowy bieg towarzyski na 5 km w każdą niedzielę o 11:00. Bez wcześniejszych zapisów, z indywidualnym pomiarem czasu, dla każdego.</p>
+          <div class="hero__termin">
+            <span class="etykieta">Bieg #<span data-pole="nastepny-nr"></span></span>
+            <strong><span data-pole="nastepny-data"></span>, <span data-pole="godzina"></span></strong>
+          </div>
+          <div class="hero__przyciski">
+            <a href="pierwszy-raz.html" class="przycisk przycisk--jasny">Pierwszy raz</a>
+            <a href="wolontariat.html" class="przycisk przycisk--jasny-obrys">Wolontariat</a>
+          </div>
+        </div>
+      </div>
+      <div class="kontener hero__profil" data-profil="hero"></div>
+    </section>
+
+    <div class="start-tresc">
+      <section class="kontener edycje">
+        <div class="naglowek-sekcji">
+          <h2 class="tytul-sekcji">Najbliższe edycje</h2>
+          <span class="drobny">Każda niedziela o 11:00 · zapisy na miejscu</span>
+        </div>
+        <div class="siatka edycje__lista" id="najblizsze-edycje"></div>
+      </section>
+
+      <section class="kontener start-kolumny">
+        <div class="kolumna">
+          <div class="naglowek-sekcji">
+            <h2 class="tytul-sekcji" id="ostatni-tytul"></h2>
+            <a href="wyniki.html" class="link-dalej">Wyniki</a>
+          </div>
+          <span class="drobny" id="ostatni-podsumowanie"></span>
+          <div class="karta karta--lista" id="ostatni-top10"></div>
+        </div>
+
+        <div class="kolumna kolumna--luzna">
+          <div class="kolumna kolumna--zwarta">
+            <h2 class="tytul-sekcji">Gratulacje</h2>
+            <div class="gratulacje" id="gratulacje"></div>
+          </div>
+          <div class="kolumna kolumna--zwarta">
+            <h2 class="tytul-sekcji">Rekordy trasy</h2>
+            <div id="rekordy-trasy"></div>
+          </div>
+        </div>
+
+        <div class="kolumna">
+          <div class="naglowek-sekcji">
+            <h2 class="tytul-sekcji">Aktualności</h2>
+            <a href="aktualnosci.html" class="link-dalej">Wszystkie</a>
+          </div>
+          <div class="kolumna" id="aktualnosci"></div>
+          <div class="zdjecie kolumna__zdjecie"><span>zdjęcie z ostatniego biegu</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="stopka"></div>
+</body>
+</html>

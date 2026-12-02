@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt · Górskie 5km</title>
+  <meta name="description" content="Kontakt z organizatorami biegu Górskie 5km.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="dane/ustawienia.js" defer></script>
+  <script src="assets/js/wspolne.js" defer></script>
+  <script src="assets/js/strony/kontakt.js" defer></script>
+</head>
+<body data-strona="kontakt">
+  <div id="naglowek"></div>
+
+  <main>
+    <section class="kontener strona kontakt">
+      <div class="strona__intro">
+        <span class="etykieta">Kontakt</span>
+        <h1 class="tytul-strony">Napisz do nas</h1>
+        <p class="wstep">Poprawka w wynikach, pytanie o trasę albo chęć pomocy. Odpisujemy zwykle w ciągu kilku dni.</p>
+        <div class="kontakt__dane">
+          <div><span>E-mail</span><a data-email="email"></a></div>
+          <div data-facebook-blok><span>Facebook</span><a data-facebook>Górskie 5 km - 9 x Kopa Cwila</a></div>
+          <div><span>Miejsce</span><span data-pole="miejsce"></span></div>
+          <div><span>Kiedy</span><span>Każda niedziela, <span data-pole="godzina"></span></span></div>
+        </div>
+      </div>
+
+      <div class="karta formularz">
+        <form id="formularz" class="kolumna">
+          <label>Imię i nazwisko<input name="imie" required autocomplete="name"></label>
+          <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+          <label>Wiadomość<textarea name="wiadomosc" rows="5" required></textarea></label>
+          <div><button type="submit" class="przycisk przycisk--glowny">Wyślij</button></div>
+        </form>
+        <div class="dziekujemy" id="dziekujemy" hidden>
+          <strong>Dzięki!</strong>
+          <span>Wiadomość dotarła. Do zobaczenia pod górką.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="stopka"></div>
+</body>
+</html>

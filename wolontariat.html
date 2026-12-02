@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wolontariat · Górskie 5km</title>
+  <meta name="description" content="Zostań wolontariuszem Górskich 5km. Przy każdym biegu przyda się pomoc przy zdjęciach i w biurze zawodów.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="dane/ustawienia.js" defer></script>
+  <script src="dane/wyniki.js" defer></script>
+  <script src="assets/js/wspolne.js" defer></script>
+  <script src="assets/js/strony/wolontariat.js" defer></script>
+</head>
+<body data-strona="wolontariat">
+  <div id="naglowek"></div>
+
+  <main>
+    <section class="kontener strona">
+      <div class="strona__intro">
+        <span class="etykieta">Wolontariat</span>
+        <h1 class="tytul-strony">Bieg robią ludzie</h1>
+        <p class="wstep">Oprócz biegaczy zapraszamy wolontariuszy do pomocy przy organizacji biegu. Najbardziej przydają się dwie osoby: jedna do zdjęć, druga do biura zawodów. Zapewniamy ciepłą herbatę, mały poczęstunek oraz gorącą atmosferę!</p>
+      </div>
+
+      <div id="grafik" hidden>
+      <div class="naglowek-sekcji naglowek-sekcji--linia">
+        <span class="tytul-sekcji">Grafik na bieg #<span data-pole="nastepny-nr"></span> · <span data-pole="nastepny-data"></span></span>
+        <span class="drobny" data-pole="brakujacy-wolontariusze"></span>
+      </div>
+      <div class="siatka role" id="role"></div>
+      </div>
+
+      <div class="zglos">
+        <a data-email="email" class="przycisk przycisk--glowny">Zgłoś się na wolontariusza</a>
+        <span class="drobny">Napisz, w której niedzieli chcesz pomóc.</span>
+      </div>
+    </section>
+  </main>
+
+  <div id="stopka"></div>
+</body>
+</html>

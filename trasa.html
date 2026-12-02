@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trasa · Górskie 5km</title>
+  <meta name="description" content="Trasa biegu Górskie 5km: pętla z podbiegiem na Kopę Cwila powtórzona dziewięć razy.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="dane/ustawienia.js" defer></script>
+  <script src="assets/js/wspolne.js" defer></script>
+</head>
+<body data-strona="trasa">
+  <div id="naglowek"></div>
+
+  <main>
+    <section class="kontener strona">
+      <div class="strona__intro">
+        <span class="etykieta">Trasa</span>
+        <h1 class="tytul-strony">Dziewięć razy w górę, dziewięć w dół</h1>
+      </div>
+
+      <!-- TODO: podmień na mapę (np. <iframe> z Google Maps / OpenStreetMap albo obrazek z assets/img/) -->
+      <div class="zdjecie mapa"><span>mapa trasy z zaznaczonym startem, metą i pętlą</span></div>
+
+      <div class="siatka info-trasy">
+        <div class="info">
+          <h2>Pętla</h2>
+          <p>Każde okrążenie to podbieg na szczyt Kopy Cwila i zbieg. Dziewięć okrążeń daje 5 km. Start i meta są w tym samym miejscu, u podnóża.</p>
+        </div>
+        <div class="info">
+          <h2>Nawierzchnia</h2>
+          <p>Ścieżki ziemne i trawa. Po deszczu bywa ślisko, dobrze sprawdzają się buty z bieżnikiem.</p>
+        </div>
+        <div class="info">
+          <h2>Liczenie okrążeń</h2>
+          <p>Każdy liczy okrążenia sam.</p>
+        </div>
+        <div class="info">
+          <h2>Dojazd</h2>
+          <p>Szczegóły dojazdu komunikacją miejską i informacje o parkingu uzupełnimy wkrótce.</p>
+        </div>
+      </div>
+
+      <div class="karta karta-profilu">
+        <span class="etykieta">Profil trasy · 9 podbiegów</span>
+        <div data-profil="karta"></div>
+        <div class="karta-profilu__osie"><span>Start</span><span>Meta</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="stopka"></div>
+</body>
+</html>
