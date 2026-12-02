@@ -13,10 +13,6 @@ window.USTAWIENIA = {
   // Strona na Facebooku (puste = link się nie pokazuje)
   facebook: 'https://www.facebook.com/people/G%C3%B3rskie-5-km-9-x-Kopa-Cwila/61594868856618/',
 
-  // Formularz kontaktowy: wklej tu adres z Formspree (np. 'https://formspree.io/f/abcdwxyz').
-  // Puste = formularz tylko pokazuje podziękowanie, nic nie wysyła.
-  formularzKontaktowy: '',
-
   // Biegi o specjalnej nazwie (data: 'RRRR-MM-DD'). Widać je w "Najbliższych edycjach".
   biegiSpecjalne: {
     '2026-12-06': 'Edycja Mikołajkowa',

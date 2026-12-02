@@ -544,20 +544,6 @@ a.tabela__wiersz:hover { background: var(--hover-wiersz); color: inherit; }
 .kontakt__dane div { display: flex; flex-direction: column; gap: 2px; }
 .kontakt__dane span:first-child { font-size: 14px; color: var(--szary); }
 .kontakt__dane a, .kontakt__dane span:last-child { font-size: 19px; font-weight: 600; }
-.formularz { border-radius: var(--promien-duzy); padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 16px; }
-.formularz label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; }
-.formularz input, .formularz textarea {
-  border: 1px solid var(--pole);
-  border-radius: 10px;
-  padding: 12px 14px;
-  font-size: 16px;
-  font-weight: 400;
-  background: var(--pole-tlo);
-}
-.formularz textarea { resize: vertical; }
-.dziekujemy { padding: 40px 0; display: flex; flex-direction: column; gap: 8px; }
-.dziekujemy strong { font-size: 26px; font-weight: 800; }
-.dziekujemy span { font-size: 17px; color: var(--tekst-2); }
 .kolumna--luzna { gap: 28px; }
 .kolumna--zwarta { gap: 14px; }
 .kolumna__zdjecie { margin-top: 8px; }
@@ -565,5 +551,4 @@ a.wpis { color: inherit; text-decoration: none; }
 a.wpis:hover .wpis__tytul { color: var(--zielony); }
 .tekst--waski { max-width: 640px; }
 .archiwum__nr { font-weight: 600; color: var(--zielony); }
-.dziekujemy[hidden], form[hidden] { display: none; }
 a.pigulka { text-decoration: none; }

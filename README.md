@@ -18,7 +18,7 @@ wolontariat.html      Wolontariat (grafik na najbliższy bieg)
 aktualnosci.html      Aktualności
 faq.html              FAQ
 regulamin.html        Regulamin (link w stopce, FAQ i Pierwszy raz)
-kontakt.html          Kontakt + formularz
+kontakt.html          Kontakt (e-mail i Facebook)
 
 dane/                 ← TU edytujesz treści, które się zmieniają
   ustawienia.js       nazwa, godzina, e-mail, biegi specjalne, grafik wolontariuszy
@@ -78,7 +78,6 @@ Najbliższy bieg to ostatni bieg w `wyniki.js` + 7 dni.
 ## Do uzupełnienia
 
 - **Liczba wolontariuszy** przy biegach w `dane/wyniki.js` (opcjonalnie).
-- **Formularz kontaktowy**: załóż formularz na [Formspree](https://formspree.io) i wklej jego adres w `formularzKontaktowy` w `dane/ustawienia.js`.
 - **Zdjęcia i mapa**: paskowane pola `class="zdjecie"` w `index.html` i `trasa.html`.
 - **Dojazd**: `trasa.html`.
 
