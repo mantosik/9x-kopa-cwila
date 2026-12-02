@@ -384,17 +384,21 @@ h1, h2, h3, p { margin: 0; }
 }
 .kolumna { display: flex; flex-direction: column; gap: 16px; }
 
-.gratulacje { display: flex; flex-direction: column; gap: 8px; }
-.gratulacja {
-  display: flex;
-  justify-content: space-between;
+.gratulacje { display: flex; flex-direction: column; gap: 12px; }
+.zyciowka {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 64px;
   gap: 12px;
-  align-items: center;
-  padding: 12px 16px;
-  border-radius: 12px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-top: 1px solid var(--linia-jasna);
 }
-.gratulacja strong { font-size: 16px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gratulacja span { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.zyciowka:first-child { border-top: 0; }
+.zyciowka__imie { font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zyciowka__czas { font-family: var(--mono); font-size: 16px; font-weight: 600; }
+.zyciowka__poprawa { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--zielony); text-align: right; }
+.debiuty { font-size: 15px; line-height: 1.5; color: var(--szary); text-wrap: pretty; }
+.debiuty strong { color: var(--tekst); font-weight: 700; }
 
 .rekord-wiersz {
   display: flex;

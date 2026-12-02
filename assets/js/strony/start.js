@@ -1,4 +1,4 @@
-// Strona główna: najbliższe edycje, ostatni bieg, gratulacje, rekordy, aktualności.
+// Strona główna: najbliższe edycje, ostatni bieg, życiówki i debiuty, rekordy, aktualności.
 document.addEventListener('DOMContentLoaded', () => {
   const S = window.Strona, U = window.USTAWIENIA;
   const { esc } = S;
@@ -27,15 +27,20 @@ document.addEventListener('DOMContentLoaded', () => {
     S.wstaw('ostatni-podsumowanie', `${b.wyniki.length} biegaczy` + (b.wolontariusze != null ? `, ${b.wolontariusze} wolontariuszy` : ''));
     S.wstaw('ostatni-top10', b.wyniki.slice(0, 10).map((w) => S.wierszPozycji(w.poz, w.imie, S.formatCzas(w.czas))).join(''));
 
-    // Gratulacje: debiuty i rekordy życiowe z ostatniego biegu (max 5, debiuty najpierw)
-    const gratulacje = [...b.wyniki.filter((w) => w.debiut), ...b.wyniki.filter((w) => w.rekordZyciowy)]
-      .slice(0, 5)
-      .map((w) => {
-        const klasa = w.debiut ? 'odznaka--debiut' : 'odznaka--rekord';
-        const opis = w.debiut ? 'pierwszy bieg' : 'rekord życiowy ' + S.formatCzas(w.czas);
-        return `<div class="gratulacja ${klasa}"><strong>${esc(w.imie)}</strong><span>${opis}</span></div>`;
-      });
-    S.wstaw('gratulacje', gratulacje.join('') || '<span class="drobny">W tym tygodniu bez debiutów i rekordów.</span>');
+    // Życiówki (największa poprawa najpierw) i debiuty z ostatniego biegu
+    const pb = b.wyniki.filter((w) => w.rekordZyciowy).sort((a, c) => c.poprawa - a.poprawa);
+    const debiuty = b.wyniki.filter((w) => w.debiut);
+    const listaPB = pb.slice(0, 10).map((w) => `
+      <div class="zyciowka">
+        <span class="zyciowka__imie">${esc(w.imie)}</span>
+        <span class="zyciowka__czas">${S.formatCzas(w.czas)}</span>
+        <span class="zyciowka__poprawa">−${S.formatCzas(w.poprawa)}</span>
+      </div>`).join('');
+    const wiecej = pb.length > 10 ? `<a href="wyniki.html" class="link-dalej drobny">i jeszcze ${pb.length - 10}</a>` : '';
+    const powitanie = debiuty.length
+      ? `<p class="debiuty"><strong>Pierwszy raz z nami:</strong> ${debiuty.map((w) => esc(w.imie)).join(', ')}</p>`
+      : '';
+    S.wstaw('gratulacje', (listaPB ? `<div class="karta karta--lista">${listaPB}</div>${wiecej}` : '<span class="drobny">Tym razem bez nowych życiówek.</span>') + powitanie);
   }
 
   // Rekordy trasy

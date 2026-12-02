@@ -74,6 +74,7 @@
           w.liczba = p.liczba;
           w.debiut = p.liczba === 1;
           w.rekordZyciowy = p.liczba > 1 && w.czas < p.rekord;
+          if (w.rekordZyciowy) w.poprawa = p.rekord - w.czas;
           p.rekord = Math.min(p.rekord, w.czas);
         });
         return { nr: b.nr, data: dataISO(b.data), wolontariusze: b.wolontariusze ?? null, zrodlo: b.zrodlo || '', wyniki };
