@@ -29,7 +29,7 @@ assets/
   css/style.css       wszystkie style (kolory jako zmienne na górze pliku)
   js/wspolne.js       menu, stopka, profil trasy, przeliczanie wyników
   js/strony/*.js      logika poszczególnych podstron
-  img/                favicon i (docelowo) zdjęcia
+  img/                favicon i zdjęcia (ostatni-bieg.jpg na stronie głównej)
 
 narzedzia/
   pobierz-z-enduhub.mjs   pobiera wyniki z enduhub.com do dane/wyniki.js
@@ -42,6 +42,7 @@ _archiwum/claude-design/           oryginalne pliki z Claude Design (tylko lokal
 | Chcę zmienić…                         | Plik |
 |---------------------------------------|------|
 | wyniki po biegu                       | `node narzedzia/pobierz-z-enduhub.mjs` (albo ręcznie w `dane/wyniki.js`) |
+| zdjęcie z ostatniego biegu           | podmień `assets/img/ostatni-bieg.jpg` (format 4:3) i popraw `alt` w `index.html` |
 | grafik wolontariuszy                  | `dane/ustawienia.js` → `wolontariat` |
 | dodać aktualność                      | `dane/aktualnosci.js` – dopisz na górze listy |
 | e-mail, godzinę, nazwę biegu, link FB  | `dane/ustawienia.js` |
@@ -78,7 +79,7 @@ Najbliższy bieg to ostatni bieg w `wyniki.js` + 7 dni.
 ## Do uzupełnienia
 
 - **Liczba wolontariuszy** przy biegach w `dane/wyniki.js` (opcjonalnie).
-- **Zdjęcia i mapa**: paskowane pola `class="zdjecie"` w `index.html` i `trasa.html`.
+- **Mapa**: paskowane pole `class="zdjecie"` w `trasa.html`.
 - **Dojazd**: `trasa.html`.
 
 ## Publikacja
