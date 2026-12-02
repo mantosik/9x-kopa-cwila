@@ -33,5 +33,5 @@ window.USTAWIENIA = {
 
   // Do tej daty (włącznie) strona główna nie pisze "Szukamy wolontariuszy",
   // tylko "Póki co zwykła niedziela". Puste = zawsze szukamy.
-  bezNaboruDo: '2026-12-13',
+  bezNaboruDo: '',
 };

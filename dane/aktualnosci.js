@@ -4,6 +4,24 @@
 
 window.AKTUALNOSCI = [
   {
+    data: '2026-12-02',
+    tytul: 'Regulamin Zimowego Grand Prix',
+    zajawka: '13 niedzielnych biegów od 20 grudnia do 14 marca. Liczy się szybkość, ale regularność jeszcze bardziej!',
+    tresc: 'Już 20 grudnia startujemy z **Zimowym Grand Prix – 9 × Kopa Cwila**, które obejmie 13 kolejnych niedzielnych biegów, aż do wielkiego finału 14 marca 2027.\n\n'
+      + 'Punktacja będzie prosta: 100 pkt za 1. miejsce, 99 pkt za 2. miejsce, 98 pkt za 3. miejsce i tak dalej – osobno w klasyfikacji kobiet i mężczyzn.\n\n'
+      + 'Wyłonimy pierwszą trójkę kobiet i mężczyzn z największą liczbą punktów. Szybkość się liczy, ale **regularność i systematyczność jeszcze bardziej** – przy remisie wygrywa osoba z większą liczbą startów 😉\n\n'
+      + 'Zwycięzców udekorujemy 21 marca, po biegu otwierającym Wiosenne Grand Prix 🏆\n\n'
+      + '[Pełny regulamin Grand Prix](regulamin.html#grand-prix)',
+  },
+  {
+    data: '2026-12-02',
+    tytul: 'Edycja Mikołajkowa: nagrodzimy aż 12 osób!',
+    zajawka: 'W niedzielę 6 grudnia dodatkowa klasyfikacja dla biegnących w czapkach Mikołaja.',
+    tresc: 'Do kolejnego spotkania na Kopie zostały już tylko 4 dni! W niedzielę 6 grudnia o 11:00 biegniemy w ramach **Edycji Mikołajkowej** 🎅\n\n'
+      + 'Przygotujemy dodatkową klasyfikację dla osób biegnących w czapkach Mikołaja. Wyróżnimy po 3 osoby wśród dziewczyn i chłopaków, a klasyfikacje nie będą się dublować – łącznie nagrodzimy aż **12 osób** 🎁\n\n'
+      + 'Serdecznie zapraszamy również wolontariuszy do pomocy przy organizacji biegu. Każda para rąk mile widziana! 😊 [Jak pomóc?](wolontariat.html)',
+  },
+  {
     data: '2026-11-29',
     tytul: 'Bieg #8: Rekordy, rekordy, rekordy!!!',
     zajawka: 'Nowy rekord frekwencji – 23 osoby – oraz nowe rekordy trasy kobiet i mężczyzn.',
@@ -27,7 +45,8 @@ window.AKTUALNOSCI = [
     data: '2026-11-24',
     tytul: 'Zimowe Grand Prix startuje 20 grudnia',
     zajawka: 'Od Edycji Świątecznej do 14 marca: 12 tygodni rywalizacji aż do wiosny.',
-    tresc: 'W niedzielę 20 grudnia, podczas Edycji Świątecznej, startujemy z Zimowym Grand Prix – 9 × Kopa Cwila. Przed nami 12 tygodni rywalizacji, aż do wiosny. Finał odbędzie się 14 marca, a tydzień później, 21 marca, po biegu udekorujemy zwycięzców. Szczegóły i regulamin wkrótce opublikujemy.',
+    tresc: 'W niedzielę 20 grudnia, podczas Edycji Świątecznej, startujemy z Zimowym Grand Prix – 9 × Kopa Cwila. Przed nami 12 tygodni rywalizacji, aż do wiosny. Finał odbędzie się 14 marca, a tydzień później, 21 marca, po biegu udekorujemy zwycięzców. Szczegóły i regulamin wkrótce opublikujemy.\n\n'
+      + '**Aktualizacja 2.12:** [regulamin Zimowego Grand Prix](regulamin.html#grand-prix) jest już dostępny.',
   },
   {
     data: '2026-11-24',
