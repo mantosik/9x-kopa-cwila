@@ -27,6 +27,7 @@ dane/                 ← TU edytujesz treści, które się zmieniają
 
 assets/
   css/style.css       wszystkie style (kolory jako zmienne na górze pliku)
+  js/blokada.js       blokada podglądu hasłem (na czas przygotowań)
   js/wspolne.js       menu, stopka, profil trasy, przeliczanie wyników
   js/strony/*.js      logika poszczególnych podstron
   img/                favicon i (docelowo) zdjęcia
@@ -81,6 +82,10 @@ Najbliższy bieg to ostatni bieg w `wyniki.js` + 7 dni.
 - **Formularz kontaktowy**: załóż formularz na [Formspree](https://formspree.io) i wklej jego adres w `formularzKontaktowy` w `dane/ustawienia.js`.
 - **Zdjęcia i mapa**: paskowane pola `class="zdjecie"` w `index.html` i `trasa.html`.
 - **Dojazd**: `trasa.html`.
+
+## Blokada hasłem
+
+Na czas przygotowań każda strona pyta o hasło (`assets/js/blokada.js`). To tylko zasłona dla przypadkowych osób, a nie zabezpieczenie: pliki i tak są publiczne. Przeglądarka zapamiętuje hasło po pierwszym wpisaniu. Jak zmienić hasło albo wyłączyć blokadę, opisuje komentarz na górze pliku.
 
 ## Publikacja
 
