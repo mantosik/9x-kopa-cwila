@@ -6,12 +6,12 @@
 // "wolontariusze" przy biegu jest opcjonalne – wpisz ręcznie, skrypt to zachowa.
 // Pozycje, liczbę biegów, debiuty i rekordy życiowe strona liczy sama.
 window.WYNIKI = [
-  { nr: 1, data: "2026-10-04", zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/10/04/gorskie-5-km-9-x-kopa-cwila,130638/", wyniki: [
+  { nr: 1, data: "2026-10-04", wolontariusze: 2, zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/10/04/gorskie-5-km-9-x-kopa-cwila,130638/", wyniki: [
     { imie: "Darek Knychas", klub: "PZU Sport Team", plec: "M", czas: "25:16" },
     { imie: "Dominik Knychas", klub: "DTFS Running Club", plec: "M", czas: "29:58" },
     { imie: "Karolina Rybarska", klub: "Team Zabiegane Dni", plec: "K", czas: "33:09" }
   ] },
-  { nr: 2, data: "2026-10-11", zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/10/11/gorskie-5-km-9-x-kopa-cwila-2,131440/", wyniki: [
+  { nr: 2, data: "2026-10-11", wolontariusze: 1, zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/10/11/gorskie-5-km-9-x-kopa-cwila-2,131440/", wyniki: [
     { imie: "Darek Knychas", klub: "PZU Sport Team", plec: "M", czas: "24:45" },
     { imie: "Arkadiusz Klimek", plec: "M", czas: "25:38" },
     { imie: "Dominik Knychas", klub: "DTFS Running Club", plec: "M", czas: "28:29" },
@@ -19,13 +19,13 @@ window.WYNIKI = [
     { imie: "Zuzanna Sikora", klub: "PZU Sport Team", plec: "K", czas: "34:09" },
     { imie: "Karolina Rybarska", klub: "Team Zabiegane Dni", plec: "K", czas: "34:10" }
   ] },
-  { nr: 3, data: "2026-10-18", zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/10/18/gorskie-5-km-9-x-kopa-cwila-3,131656/", wyniki: [
+  { nr: 3, data: "2026-10-18", wolontariusze: 1, zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/10/18/gorskie-5-km-9-x-kopa-cwila-3,131656/", wyniki: [
     { imie: "Maciej Grochowski", plec: "M", czas: "20:55" },
     { imie: "Darek Knychas", klub: "PZU Sport Team", plec: "M", czas: "24:01" },
     { imie: "Tadeusz Głupczyk", klub: "100 Marathon Club Polska", plec: "M", czas: "25:40" },
     { imie: "Karolina Rybarska", klub: "Team Zabiegane Dni", plec: "K", czas: "31:55" }
   ] },
-  { nr: 4, data: "2026-10-25", zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/10/25/gorskie-5-km-9-x-kopa-cwila-4,131922/", wyniki: [
+  { nr: 4, data: "2026-10-25", wolontariusze: 1, zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/10/25/gorskie-5-km-9-x-kopa-cwila-4,131922/", wyniki: [
     { imie: "Jakub Aksamit", klub: "Radosne Kurki", plec: "M", czas: "22:18" },
     { imie: "Patryk Rychlewicz", plec: "M", czas: "22:42" },
     { imie: "Darek Knychas", klub: "PZU Sport Team", plec: "M", czas: "23:55" },
@@ -38,7 +38,7 @@ window.WYNIKI = [
     { imie: "Paulina Jurczak", klub: "Radosne Kurki", plec: "K", czas: "36:42" },
     { imie: "Sławomir Kurzawa", klub: "100 Marathon Club Polska", plec: "M", czas: "39:08" }
   ] },
-  { nr: 5, data: "2026-11-08", zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/11/08/gorskie-5-km-9-x-kopa-cwila-5,135126/", wyniki: [
+  { nr: 5, data: "2026-11-08", wolontariusze: 1, zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/11/08/gorskie-5-km-9-x-kopa-cwila-5,135126/", wyniki: [
     { imie: "Maciej Grochowski", plec: "M", czas: "21:53" },
     { imie: "Darek Knychas", klub: "PZU Sport Team", plec: "M", czas: "23:49" },
     { imie: "Tadeusz Głupczyk", klub: "100 Marathon Club Polska", plec: "M", czas: "25:03" },
@@ -50,7 +50,7 @@ window.WYNIKI = [
     { imie: "Angela Kołowiecka", klub: "Vege Runners", plec: "K", czas: "40:48" },
     { imie: "Karolina Kundys", klub: "Ultra Dystans", plec: "K", czas: "40:48" }
   ] },
-  { nr: 6, data: "2026-11-15", zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/11/15/gorskie-5-km-9-x-kopa-cwila-6,136066/", wyniki: [
+  { nr: 6, data: "2026-11-15", wolontariusze: 2, zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/11/15/gorskie-5-km-9-x-kopa-cwila-6,136066/", wyniki: [
     { imie: "Łukasz Naczas", plec: "M", czas: "20:31" },
     { imie: "Darek Knychas", klub: "PZU Sport Team", plec: "M", czas: "23:25" },
     { imie: "Kamil Tenderenda", plec: "M", czas: "24:13" },
@@ -71,7 +71,7 @@ window.WYNIKI = [
     { imie: "Urszula Olczak", plec: "K", czas: "44:59" },
     { imie: "Barbara Tukendorf", klub: "Team Zabiegane Dni", plec: "K", czas: "59:59" }
   ] },
-  { nr: 7, data: "2026-11-22", zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/11/22/gorskie-5-km-9-x-kopa-cwila-7,136128/", wyniki: [
+  { nr: 7, data: "2026-11-22", wolontariusze: 2, zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/11/22/gorskie-5-km-9-x-kopa-cwila-7,136128/", wyniki: [
     { imie: "Marek Primik", klub: "Vege Runners", plec: "M", czas: "21:27" },
     { imie: "Darek Knychas", klub: "PZU Sport Team", plec: "M", czas: "24:01" },
     { imie: "Tomasz Czechoski", klub: "RunFoto Team", plec: "M", czas: "24:45" },
@@ -86,7 +86,7 @@ window.WYNIKI = [
     { imie: "Sławomir Kurzawa", klub: "100 Marathon Club Polska", plec: "M", czas: "38:27" },
     { imie: "Urszula Olczak", klub: "UMCS Biega", plec: "K", czas: "43:59" }
   ] },
-  { nr: 8, data: "2026-11-29", zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/11/29/gorskie-5-km-9-x-kopa-cwila-8,136222/", wyniki: [
+  { nr: 8, data: "2026-11-29", wolontariusze: 2, zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/11/29/gorskie-5-km-9-x-kopa-cwila-8,136222/", wyniki: [
     { imie: "Łukasz Naczas", plec: "M", czas: "20:27" },
     { imie: "Przemek Słomiński", plec: "M", czas: "20:54" },
     { imie: "Marek Primik", klub: "Vege Runners", plec: "M", czas: "21:26" },
