@@ -533,6 +533,24 @@ a.tabela__wiersz:hover { background: var(--hover-wiersz); color: inherit; }
 .artykul .tekst { white-space: pre-line; }
 .artykul h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
 
+/* ---------- 9f2. Kalendarz ---------- */
+.kalendarz { display: flex; flex-direction: column; gap: 36px; }
+.kalendarz__miesiac { display: flex; flex-direction: column; }
+.kalendarz__miesiac h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; padding-bottom: 10px; text-transform: capitalize; }
+.termin { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 20px; padding: 16px 0; border-top: 1px solid var(--linia); }
+.termin__kiedy { display: flex; flex-direction: column; gap: 2px; }
+.termin__data { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.termin__nr { font-family: var(--mono); font-size: 13px; color: var(--szary); }
+.termin__co { display: flex; flex-direction: column; gap: 6px; }
+.termin__nazwa { font-size: 18px; font-weight: 700; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.termin__opis { font-size: 16px; line-height: 1.5; color: var(--tekst-2); text-wrap: pretty; }
+.termin--zwykly .termin__nazwa { font-weight: 500; color: var(--szary); }
+.termin--najblizszy { background: var(--blady); border-radius: var(--promien); border-top-color: transparent; padding: 16px; margin: 0 -16px; }
+.termin--najblizszy + .termin { border-top-color: transparent; }
+.odznaka--gp { background: var(--ciemny); color: var(--tlo); text-decoration: none; }
+.odznaka--najblizszy { background: var(--zielony); color: var(--bialy); }
+@media (max-width: 520px) { .termin { grid-template-columns: 84px minmax(0, 1fr); gap: 4px 14px; } }
+
 /* ---------- 9g. FAQ ---------- */
 .faq details { border-top: 1px solid var(--linia); }
 .faq summary {

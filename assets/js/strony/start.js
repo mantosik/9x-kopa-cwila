@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const nr = d.nastepny.nr + k;
     const data = d.nastepny.data + k * 7 * S.DZIEN;
     const specjalny = U.biegiSpecjalne[S.naISO(data)];
-    const uwaga = specjalny || (bezNaboru ? 'Póki co zwykła niedziela' : k === 0 ? S.opisWolontariatu() : 'Szukamy wolontariuszy');
+    const uwaga = specjalny?.nazwa || (bezNaboru ? 'Póki co zwykła niedziela' : k === 0 ? S.opisWolontariatu() : 'Szukamy wolontariuszy');
     return `
       <div class="edycja${k === 0 ? ' edycja--najblizsza' : ''}">
         <span class="edycja__nr">Bieg #${nr}</span>

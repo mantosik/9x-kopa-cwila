@@ -15,6 +15,7 @@
     ['index', 'Start'],
     ['wyniki', 'Wyniki'],
     ['archiwum', 'Archiwum'],
+    ['kalendarz', 'Kalendarz'],
     ['trasa', 'Trasa'],
     ['pierwszy-raz', 'Pierwszy raz'],
     ['wolontariat', 'Wolontariat'],

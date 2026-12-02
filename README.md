@@ -15,10 +15,10 @@ Otwórz `index.html` w przeglądarce (działa nawet po podwójnym kliknięciu) a
 ## Struktura
 
 ```
-*.html                 podstrony (start, wyniki, archiwum, trasa, FAQ, regulamin…)
+*.html                 podstrony (start, wyniki, archiwum, kalendarz, trasa, FAQ, regulamin…)
 
 dane/                  treści, które się zmieniają
-  ustawienia.js        nazwa, godzina, kontakt, biegi specjalne, grafik wolontariuszy
+  ustawienia.js        nazwa, godzina, kontakt, biegi specjalne, Grand Prix, grafik wolontariuszy
   wyniki.js            wyniki wszystkich biegów
   aktualnosci.js       wpisy w aktualnościach
   trasa.js             ślad pętli na mapie
@@ -43,7 +43,8 @@ narzedzia/
 | grafik wolontariuszy                   | `dane/ustawienia.js` → `wolontariat` |
 | aktualności                            | `dane/aktualnosci.js` (nowe wpisy na górze listy) |
 | e-mail, godzinę, nazwę biegu, link FB  | `dane/ustawienia.js` |
-| bieg świąteczny / specjalny            | `dane/ustawienia.js` → `biegiSpecjalne` |
+| bieg świąteczny / specjalny (kalendarz) | `dane/ustawienia.js` → `biegiSpecjalne` (`nazwa` + opcjonalny `opis`) |
+| terminy Grand Prix                     | `dane/ustawienia.js` → `grandPrix`, regulamin w `regulamin.html#grand-prix` |
 | obrazek podglądu linku                 | `narzedzia/social-card.html`, potem wygeneruj PNG poleceniem z komentarza w pliku |
 | pytania w FAQ                          | `faq.html` (każde pytanie to blok `<details>`) |
 | opis trasy, kroki „Pierwszy raz”       | `trasa.html`, `pierwszy-raz.html` |

@@ -13,17 +13,24 @@ window.USTAWIENIA = {
   // Strona na Facebooku (puste = link się nie pokazuje)
   facebook: 'https://www.facebook.com/people/G%C3%B3rskie-5-km-9-x-Kopa-Cwila/61594868856618/',
 
-  // Biegi o specjalnej nazwie (data: 'RRRR-MM-DD'). Widać je w "Najbliższych edycjach".
+  // Biegi o specjalnej nazwie (data: 'RRRR-MM-DD').
+  // "nazwa" widać w "Najbliższych edycjach" na stronie głównej i w Kalendarzu,
+  // "opis" (opcjonalny) tylko w Kalendarzu. W opisie działa [tekst linku](adres).
   biegiSpecjalne: {
-    '2026-12-06': 'Edycja Mikołajkowa',
-    '2026-12-20': 'Edycja Świąteczna · start Zimowego GP',
-    '2026-12-27': 'Edycja Sylwestrowa',
-    '2027-01-03': 'Edycja Noworoczna',
-    '2027-02-14': 'Edycja Walentynkowa',
-    '2027-03-07': 'Dzień Kobiet · panowie biegną HARD',
-    '2027-03-14': 'Finał Zimowego Grand Prix',
-    '2027-03-21': 'Start Wiosennego GP · dekoracja zimowego',
+    '2026-12-06': { nazwa: 'Edycja Mikołajkowa', opis: 'Dodatkowa klasyfikacja dla biegnących w czapkach Mikołaja: po 3 osoby wśród dziewczyn i chłopaków. Klasyfikacje nie dublują się – nagrodzimy aż 12 osób!' },
+    '2026-12-20': { nazwa: 'Edycja Świąteczna · start Zimowego GP', opis: 'Pierwszy bieg Zimowego Grand Prix.' },
+    '2026-12-27': { nazwa: 'Edycja Sylwestrowa', opis: 'Można już zacząć świętowanie, ale najpierw 9 podbiegów!' },
+    '2027-01-03': { nazwa: 'Edycja Noworoczna', opis: 'Nowy rok, nowe postanowienia i ta sama Kopa.' },
+    '2027-02-14': { nazwa: 'Edycja Walentynkowa', opis: 'Dodatkowa klasyfikacja dla biegających par – formalnych i nieformalnych!' },
+    '2027-03-07': { nazwa: 'Dzień Kobiet · panowie biegną HARD', opis: 'Panowie biegną dystans „Hard”: dodatkowe 500 m i 20 m przewyższenia.' },
+    '2027-03-14': { nazwa: 'Finał Zimowego Grand Prix', opis: 'Ostatni, 13. bieg Zimowego Grand Prix.' },
+    '2027-03-21': { nazwa: 'Start Wiosennego GP · dekoracja zimowego', opis: 'Po biegu dekoracja zwycięzców Zimowego Grand Prix.' },
   },
+
+  // Cykle Grand Prix – biegi w tych datach (od–do włącznie) Kalendarz oznacza jako "GP 1/13" itd.
+  grandPrix: [
+    { nazwa: 'Zimowe Grand Prix', od: '2026-12-20', do: '2027-03-14', regulamin: 'regulamin.html#grand-prix' },
+  ],
 
   // Grafik wolontariuszy na NAJBLIŻSZY bieg. Pusta lista = grafik się nie pokazuje.
   // Przykład wpisu:

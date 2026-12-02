@@ -61,7 +61,8 @@ window.AKTUALNOSCI = [
       + '14 lutego – Edycja Walentynkowa: dodatkowa klasyfikacja dla biegających par, formalnych i nieformalnych (już możecie rozglądać się za partnerem lub partnerką).\n\n'
       + '7 marca – edycja z okazji Dnia Kobiet: panowie pobiegną dystans HARD, czyli dodatkowe 500 metrów i 20 metrów przewyższenia.\n\n'
       + '14 marca – finał Zimowego Grand Prix.\n\n'
-      + '21 marca – inauguracja Wiosennego Grand Prix, a po biegu dekoracja zwycięzców Zimowego Grand Prix.',
+      + '21 marca – inauguracja Wiosennego Grand Prix, a po biegu dekoracja zwycięzców Zimowego Grand Prix.\n\n'
+      + '**Aktualizacja 2.12:** wszystkie terminy znajdziecie teraz w [Kalendarzu](kalendarz.html).',
   },
   {
     data: '2026-11-24',

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalendarz · Górskie 5km</title>
+  <meta name="description" content="Kalendarz najbliższych biegów Górskie 5km na Kopie Cwila: edycje specjalne i Zimowe Grand Prix.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Górskie 5km · 9 × Kopa Cwila">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Kalendarz · Górskie 5km">
+  <meta property="og:description" content="Kalendarz najbliższych biegów Górskie 5km na Kopie Cwila: edycje specjalne i Zimowe Grand Prix.">
+  <meta property="og:image" content="https://mantosik.github.io/9x-kopa-cwila/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="9× Kopa Cwila – Górskie 5km, każda niedziela o 11:00">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="dane/ustawienia.js" defer></script>
+  <script src="dane/wyniki.js" defer></script>
+  <script src="assets/js/wspolne.js" defer></script>
+  <script src="assets/js/strony/kalendarz.js" defer></script>
+</head>
+<body data-strona="kalendarz">
+  <div id="naglowek"></div>
+
+  <main>
+    <section class="kontener kontener--waski strona">
+      <div class="strona__intro">
+        <span class="etykieta">Kalendarz</span>
+        <h1 class="tytul-strony">Najbliższe biegi</h1>
+        <p class="wstep">Każda niedziela o 11:00, zapisy na miejscu. Poniżej edycje specjalne i biegi <a href="regulamin.html#grand-prix">Zimowego Grand Prix</a>.</p>
+      </div>
+
+      <!-- Treść generuje się z dane/ustawienia.js (biegiSpecjalne, grandPrix). -->
+      <div class="kalendarz" id="kalendarz"></div>
+    </section>
+  </main>
+
+  <div id="stopka"></div>
+  <script data-goatcounter="https://mantosik.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
