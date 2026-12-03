@@ -494,6 +494,7 @@ a.tabela__wiersz:hover { background: var(--hover-wiersz); color: inherit; }
 
 /* ---------- 9d. Trasa, Pierwszy raz ---------- */
 .mapa { aspect-ratio: 16 / 8; min-height: 320px; border-radius: var(--promien-duzy); overflow: hidden; background: var(--blady); z-index: 0; }
+@media (max-width: 600px) { .mapa { aspect-ratio: 1 / 1; min-height: 0; } }
 .mapa__start { width: auto !important; height: auto !important; }
 .mapa__start span {
   position: absolute; left: 0; bottom: 14px; transform: translateX(-50%);
