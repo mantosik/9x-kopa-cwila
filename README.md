@@ -1,10 +1,10 @@
 # Górskie 5 km · 9 × Kopa Cwila
 
-[![Górskie 5 km · 9 × Kopa Cwila](assets/img/social-card.png)](https://mantosik.github.io/9x-kopa-cwila/)
+[![Górskie 5 km · 9 × Kopa Cwila](assets/img/social-card.png)](https://gorskie5km.pl/)
 
 Strona cotygodniowego biegu towarzyskiego na Kopie Cwila.
 
-**🌐 [mantosik.github.io/9x-kopa-cwila](https://mantosik.github.io/9x-kopa-cwila/)**
+**🌐 [gorskie5km.pl](https://gorskie5km.pl/)**
 
 Zwykły statyczny HTML, CSS i JavaScript: bez budowania i bez zależności. Strona sama liczy pozycje, debiuty, rekordy życiowe, rankingi i rekordy trasy na podstawie surowych wyników.
 
