@@ -49,7 +49,7 @@ narzedzia/
 | pytania w FAQ                          | `faq.html` (każde pytanie to blok `<details>`) |
 | opis trasy, kroki „Pierwszy raz”       | `trasa.html`, `pierwszy-raz.html` |
 | ślad trasy na mapie                    | `dane/trasa.js` (lista `[szer, dł]`, pierwszy punkt = start i meta) |
-| pozycje w menu                         | `assets/js/wspolne.js` → `MENU` |
+| pozycje w menu                         | `assets/js/wspolne.js` → `MENU` (i kopia `<header id="naglowek">` w plikach HTML – bez niej menu działa, ale strona skacze przy ładowaniu) |
 | kolory, czcionki                       | `assets/css/style.css` → `:root` |
 
 ## Wyniki

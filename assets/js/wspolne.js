@@ -1,5 +1,6 @@
 // Kod wspólny dla wszystkich podstron:
-//  - nagłówek z menu i stopka (żeby nie powtarzać ich w każdym pliku HTML),
+//  - nagłówek z menu i stopka (żeby nie powtarzać ich w każdym pliku HTML;
+//    nagłówek ma też statyczną kopię w HTML, żeby strona nie skakała przy ładowaniu),
 //  - profil trasy (SVG),
 //  - przeliczanie wyników (pozycje, liczba biegów, debiuty, rekordy),
 //  - drobne funkcje do formatowania dat i czasów.
