@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  Źródło obrazka assets/img/insta-story.png (1080×1920, Instagram Story).
+  Treść trzyma się z dala od górnych ~250 px i dolnych ~340 px (tam IG nakłada swoje elementy).
+  Wygenerowanie od nowa (z katalogu projektu):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+      --window-size=1080,1920 --virtual-time-budget=3000 \
+      --screenshot=assets/img/insta-story.png narzedzia/insta-story.html
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tlo: #F5F6F1; --zielony: #1F7A4D; --noc: #0A2B1D; --swit: #B9E59A;
+  }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    font-family: 'Archivo', system-ui, sans-serif;
+    color: var(--tlo);
+    background: linear-gradient(180deg, var(--noc) 0%, #124D34 38%, var(--zielony) 60%, #5FB36E 80%, var(--swit) 100%);
+    position: relative;
+  }
+  .gora {
+    position: absolute; top: 270px; left: 90px; right: 90px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .marka { display: flex; align-items: center; gap: 22px; }
+  .znak {
+    width: 84px; height: 84px; border-radius: 50%;
+    background: var(--zielony); color: var(--tlo);
+    display: grid; place-items: center;
+    font-weight: 900; font-size: 34px; letter-spacing: -0.04em;
+    box-shadow: 0 0 0 3px rgba(185, 229, 154, 0.35);
+  }
+  .marka strong { font-size: 44px; font-weight: 800; letter-spacing: -0.01em; }
+
+  .x9 {
+    position: absolute; left: 70px; top: 440px;
+    font-size: 540px; font-weight: 900; letter-spacing: -0.06em; line-height: 0.82; color: var(--swit);
+  }
+  h1 {
+    position: absolute; left: 82px; top: 900px;
+    font-size: 250px; font-weight: 900; letter-spacing: -0.045em; line-height: 0.9;
+  }
+
+  .opis {
+    position: absolute; left: 90px; top: 1400px;
+    font-size: 58px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; color: #E8F3E3;
+  }
+  .opis span { color: var(--swit); }
+  .miejsce {
+    position: absolute; left: 90px; top: 1580px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 34px; color: var(--noc); letter-spacing: 0.02em;
+    background: var(--swit); padding: 10px 22px; border-radius: 999px;
+  }
+
+  .profil { position: absolute; left: 0; right: 0; bottom: 0; width: 1080px; height: 260px; display: block; }
+  .profil polygon { fill: var(--noc); }
+</style>
+</head>
+<body>
+  <div class="gora">
+    <div class="marka"><span class="znak">9×</span><strong>Górskie 5km</strong></div>
+  </div>
+
+  <div class="x9">9×</div>
+  <h1>Kopa<br>Cwila</h1>
+
+  <p class="opis">Każda niedziela, 11:00<br>za darmo <span>·</span> bez zapisów</p>
+  <span class="miejsce">Warszawa · Ursynów</span>
+
+  <svg class="profil" viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true"><polygon id="pole"/></svg>
+  <script>
+    // Ten sam profil 9 podbiegów co na stronie (wspolne.js → profilSVG)
+    const pts = [];
+    for (let i = 0; i <= 180; i++) {
+      const x = i / 180, y = Math.pow(Math.sin(x * Math.PI * 9), 2);
+      pts.push((x * 1000).toFixed(1) + ',' + (160 - y * 130).toFixed(1));
+    }
+    document.getElementById('pole').setAttribute('points', `0,170 ${pts.join(' ')} 1000,170`);
+  </script>
+</body>
+</html>
