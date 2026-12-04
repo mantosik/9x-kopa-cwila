@@ -179,6 +179,10 @@
 
   function stopka() {
     const linki = [...MENU, ...STOPKA].map(([k, nazwa]) => `<a href="${k}.html">${nazwa}</a>`).join('');
+    const A = U.autor || {};
+    const autor = !A.nazwa ? '' : `<small class="stopka__drobne">Strona: ${A.link
+      ? `<a href="${esc(A.link)}" target="_blank" rel="noopener">${esc(A.nazwa)}</a>`
+      : esc(A.nazwa)}</small>`;
     return `
       ${profilSVG('stopka')}
       <footer class="stopka">
@@ -191,7 +195,10 @@
             </div>
             <nav class="stopka__menu" aria-label="Menu w stopce">${linki}</nav>
           </div>
-          <small class="stopka__drobne">Niezależna inicjatywa lokalna. Udział na własną odpowiedzialność.</small>
+          <div class="stopka__dol">
+            <small class="stopka__drobne">Niezależna inicjatywa lokalna. Udział na własną odpowiedzialność.</small>
+            ${autor}
+          </div>
         </div>
       </footer>`;
   }

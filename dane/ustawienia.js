@@ -42,4 +42,8 @@ window.USTAWIENIA = {
   // Do tej daty (włącznie) strona główna nie pisze "Szukamy wolontariuszy",
   // tylko "Póki co zwykła niedziela". Puste = zawsze szukamy.
   bezNaboruDo: '',
+
+  // Autor strony – podpis w prawym dolnym rogu stopki.
+  // Pusta "nazwa" = podpis się nie pokazuje, pusty "link" = sam tekst bez linku.
+  autor: { nazwa: 'Gosia Antosik', link: 'https://mantosik.github.io' },
 };

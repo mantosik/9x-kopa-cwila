@@ -303,7 +303,10 @@ h1, h2, h3, p { margin: 0; }
 .stopka__menu { display: flex; gap: 4px 18px; flex-wrap: wrap; max-width: 520px; }
 .stopka__menu a { color: #E2EFDD; font-size: 15px; padding: 4px 0; text-decoration: none; white-space: nowrap; }
 .stopka__menu a:hover { color: var(--jasnozielony); }
-.stopka__drobne { font-size: 13px; color: var(--swit); border-top: 1px solid rgba(185, 229, 154, 0.3); padding-top: 18px; }
+.stopka__dol { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid rgba(185, 229, 154, 0.3); padding-top: 18px; }
+.stopka__drobne { font-size: 13px; color: var(--swit); }
+.stopka__drobne a { color: inherit; }
+.stopka__drobne a:hover { color: var(--jasnozielony); }
 
 /* ---------- 8. Profil trasy ---------- */
 .profil { display: block; width: 100%; }
