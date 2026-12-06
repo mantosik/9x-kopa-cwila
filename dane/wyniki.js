@@ -110,5 +110,22 @@ window.WYNIKI = [
     { imie: "Witold Olczak", klub: "UMCS Biega", plec: "M", czas: "36:10" },
     { imie: "Sławomir Kurzawa", klub: "100 Marathon Club Polska", plec: "M", czas: "36:44" },
     { imie: "Urszula Olczak", klub: "UMCS Biega", plec: "K", czas: "43:30" }
+  ] },
+  { nr: 9, data: "2026-12-06", zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/12/06/gorskie-5-km-9-x-kopa-cwila-9,136486/", wyniki: [
+    { imie: "Marek Primik", klub: "Vege Runners", plec: "M", czas: "22:20" },
+    { imie: "Tomasz Czechoski", klub: "RunFoto Team", plec: "M", czas: "22:53" },
+    { imie: "Magdalena Perchaluk", klub: "RunFoto Team", plec: "K", czas: "25:34" },
+    { imie: "Kamil Tenderenda", plec: "M", czas: "27:52" },
+    { imie: "Wojciech Bieńkowski", klub: "PZU Sport Team", plec: "M", czas: "28:10" },
+    { imie: "Darek Knychas", klub: "PZU Sport Team", plec: "M", czas: "29:48" },
+    { imie: "Władysław Piotr Czaja", klub: "Skaryszewskie Ciacha", plec: "M", czas: "30:00" },
+    { imie: "Karolina Rybarska", klub: "Team Zabiegane Dni", plec: "K", czas: "31:15" },
+    { imie: "Rafał Belkiewicz", klub: "Kabaty Ultra", plec: "M", czas: "31:38" },
+    { imie: "Sławomir Kurzawa", klub: "100 Marathon Club Polska", plec: "M", czas: "38:47" },
+    { imie: "Katrin Be", klub: "Mikołaj Team", plec: "K", czas: "39:16" },
+    { imie: "Gaweł Boguta", plec: "M", czas: "40:59" },
+    { imie: "Sławomir Reda", klub: "Team Zabiegane Dni", plec: "M", czas: "41:39" },
+    { imie: "Angela Kołowiecka", klub: "Vege Runners", plec: "K", czas: "50:47" },
+    { imie: "Karolina Kundys", klub: "Ultra Dystans", plec: "K", czas: "50:47" }
   ] }
 ];
