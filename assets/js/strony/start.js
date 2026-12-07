@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const b = d.ostatni;
   if (b) {
     S.wstaw('ostatni-tytul', `Bieg #${b.nr} · ${S.formatData(b.data, false)}`);
-    S.wstaw('ostatni-podsumowanie', `${b.wyniki.length} biegaczy` + (b.wolontariusze != null ? `, ${b.wolontariusze} wolontariuszy` : ''));
+    S.wstaw('ostatni-podsumowanie', `${b.wyniki.length} biegaczy` + (b.wolontariusze != null ? `, ${b.wolontariusze} wolontariuszy` : '') + (b.uwaga ? ` · ${b.uwaga}` : ''));
     S.wstaw('ostatni-top10', b.wyniki.slice(0, 10).map((w) => S.wierszPozycji(w.poz, w.imie, S.formatCzas(w.czas))).join(''));
 
     // Życiówki (największa poprawa najpierw) i debiuty z ostatniego biegu

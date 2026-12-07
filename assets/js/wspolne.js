@@ -75,16 +75,18 @@
           p.liczba++;
           w.liczba = p.liczba;
           w.debiut = p.liczba === 1;
+          // Bieg poza rekordami (np. zmieniona trasa): liczy się do frekwencji i debiutów, ale nie do rekordów.
+          if (b.bezRekordow) return;
           w.rekordZyciowy = p.liczba > 1 && w.czas < p.rekord;
           if (w.rekordZyciowy) w.poprawa = p.rekord - w.czas;
           p.rekord = Math.min(p.rekord, w.czas);
         });
-        return { nr: b.nr, data: dataISO(b.data), wolontariusze: b.wolontariusze ?? null, zrodlo: b.zrodlo || '', wyniki };
+        return { nr: b.nr, data: dataISO(b.data), wolontariusze: b.wolontariusze ?? null, zrodlo: b.zrodlo || '', bezRekordow: !!b.bezRekordow, uwaga: b.uwaga || '', wyniki };
       });
 
     const rekord = (kobieta) => {
       let best = null;
-      biegi.forEach((b) => b.wyniki.forEach((w) => {
+      biegi.filter((b) => !b.bezRekordow).forEach((b) => b.wyniki.forEach((w) => {
         if (w.kobieta === kobieta && (!best || w.czas < best.czas)) best = { ...w, nr: b.nr };
       }));
       return best;
@@ -107,7 +109,7 @@
     { wartosc: b.wyniki.length, opis: 'biegaczy' },
     b.wolontariusze != null && { wartosc: b.wolontariusze, opis: 'wolontariuszy' },
     { wartosc: b.wyniki.filter((w) => w.debiut).length, opis: 'debiutów' },
-    { wartosc: b.wyniki.filter((w) => w.rekordZyciowy).length, opis: 'rekordów życiowych' },
+    !b.bezRekordow && { wartosc: b.wyniki.filter((w) => w.rekordZyciowy).length, opis: 'rekordów życiowych' },
   ].filter(Boolean);
 
   // Odznaki przy wyniku: { tekst, klasa }

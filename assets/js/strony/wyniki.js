@@ -22,6 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const zrodlo = document.getElementById('bieg-zrodlo');
     zrodlo.hidden = !b.zrodlo;
     zrodlo.href = b.zrodlo;
+    const uwaga = document.getElementById('bieg-uwaga');
+    uwaga.hidden = !b.uwaga;
+    uwaga.textContent = b.uwaga;
     document.getElementById('poprzedni').disabled = b.nr === d.biegi[0].nr;
     document.getElementById('nastepny').disabled = b.nr === ostatniNr;
     pokazWyniki(b);
@@ -65,9 +68,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const top10 = (lista, wartosc) => lista.slice(0, 10).map((p, i) => S.wierszPozycji(i + 1, p.imie, wartosc(p))).join('');
     const poRekordzie = (a, b) => a.rekord - b.rekord;
+    const zRekordem = d.biegacze.filter((p) => p.rekord < Infinity); // bez osób, które biegały tylko poza rekordami
     const rankingi = [
-      { tytul: 'Najszybsze kobiety', html: top10(d.biegacze.filter((p) => p.kobieta).sort(poRekordzie), (p) => S.formatCzas(p.rekord)) },
-      { tytul: 'Najszybsi mężczyźni', html: top10(d.biegacze.filter((p) => !p.kobieta).sort(poRekordzie), (p) => S.formatCzas(p.rekord)) },
+      { tytul: 'Najszybsze kobiety', html: top10(zRekordem.filter((p) => p.kobieta).sort(poRekordzie), (p) => S.formatCzas(p.rekord)) },
+      { tytul: 'Najszybsi mężczyźni', html: top10(zRekordem.filter((p) => !p.kobieta).sort(poRekordzie), (p) => S.formatCzas(p.rekord)) },
       { tytul: 'Najwięcej biegów', html: top10([...d.biegacze].sort((a, b) => b.liczba - a.liczba), (p) => p.liczba) },
     ];
     S.wstaw('rankingi', rankingi.map((r) => `

@@ -3,8 +3,8 @@
 //
 //   node narzedzia/pobierz-z-enduhub.mjs
 //
-// Liczba wolontariuszy nie jest na enduhub – skrypt zachowuje wartości
-// wpisane wcześniej ręcznie w dane/wyniki.js (pole "wolontariusze").
+// Liczba wolontariuszy i notki nie są na enduhub – skrypt zachowuje wartości
+// wpisane wcześniej ręcznie w dane/wyniki.js (pola "wolontariusze", "bezRekordow", "uwaga").
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -66,11 +66,13 @@ function parsujBieg(html) {
     });
 }
 
-function wczytajWolontariuszy() {
+const RECZNE = ['wolontariusze', 'bezRekordow', 'uwaga'];
+function wczytajReczne() {
   if (!existsSync(PLIK)) return {};
   const ctx = { window: {} };
   vm.runInNewContext(readFileSync(PLIK, 'utf8'), ctx);
-  return Object.fromEntries((ctx.window.WYNIKI || []).filter((b) => b.wolontariusze != null).map((b) => [b.nr, b.wolontariusze]));
+  return Object.fromEntries((ctx.window.WYNIKI || []).map((b) =>
+    [b.nr, Object.fromEntries(RECZNE.filter((k) => b[k] != null).map((k) => [k, b[k]]))]));
 }
 
 const lista = await pobierz(LISTA);
@@ -82,14 +84,14 @@ const edycje = [...new Map([...lista.matchAll(WZOR_EDYCJI)].map((m) =>
 
 if (lista.includes('page=2')) console.warn('! Lista zawodów ma więcej stron – sprawdź, czy wszystkie edycje zostały pobrane.');
 
-const wolontariusze = wczytajWolontariuszy();
+const reczne = wczytajReczne();
 const biegi = [];
 for (const e of edycje) {
   const html = await pobierz(e.url);
   if (/page=\d/.test(html)) console.warn(`! Bieg #${e.nr} ma kilka stron wyników – pobrano tylko pierwszą.`);
   const wyniki = parsujBieg(html);
   console.log(`#${e.nr}  ${e.data}  ${wyniki.length} osób`);
-  biegi.push({ nr: e.nr, data: e.data, ...(wolontariusze[e.nr] != null && { wolontariusze: wolontariusze[e.nr] }), zrodlo: e.url, wyniki });
+  biegi.push({ nr: e.nr, data: e.data, ...reczne[e.nr], zrodlo: e.url, wyniki });
   await czekaj(800);
 }
 
@@ -99,6 +101,8 @@ const naglowek = `// Wyniki wszystkich biegów. Jeden obiekt = jeden bieg.
 //
 // Każdy wynik: imie (imię i nazwisko), klub (opcjonalnie), plec ('K' albo 'M'), czas ('MM:SS').
 // "wolontariusze" przy biegu jest opcjonalne – wpisz ręcznie, skrypt to zachowa.
+// "bezRekordow: true" – bieg nie liczy się do rekordów trasy, życiówek i rankingów czasowych
+// (np. zmieniona trasa); "uwaga" – krótka notka przy wynikach. Skrypt też je zachowa.
 // Pozycje, liczbę biegów, debiuty i rekordy życiowe strona liczy sama.
 `;
 const pole = (o) => '{ ' + Object.entries(o).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join(', ') + ' }';

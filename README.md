@@ -39,6 +39,7 @@ narzedzia/
 | Chcę zmienić…                          | Gdzie |
 |----------------------------------------|-------|
 | wyniki po biegu                        | `node narzedzia/pobierz-z-enduhub.mjs` (albo ręcznie w `dane/wyniki.js`) |
+| bieg poza rekordami (np. zmieniona trasa) | `dane/wyniki.js` → przy biegu `bezRekordow: true` + `uwaga: '…'` |
 | zdjęcie z ostatniego biegu             | `assets/img/ostatni-bieg.jpg` (4:3) + `alt` w `index.html` |
 | grafik wolontariuszy                   | `dane/ustawienia.js` → `wolontariat` |
 | aktualności                            | `dane/aktualnosci.js` (nowe wpisy na górze listy) |

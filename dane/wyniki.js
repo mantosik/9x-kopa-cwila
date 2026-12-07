@@ -4,6 +4,8 @@
 //
 // Każdy wynik: imie (imię i nazwisko), klub (opcjonalnie), plec ('K' albo 'M'), czas ('MM:SS').
 // "wolontariusze" przy biegu jest opcjonalne – wpisz ręcznie, skrypt to zachowa.
+// "bezRekordow: true" – bieg nie liczy się do rekordów trasy, życiówek i rankingów czasowych
+// (np. zmieniona trasa); "uwaga" – krótka notka przy wynikach. Skrypt też je zachowa.
 // Pozycje, liczbę biegów, debiuty i rekordy życiowe strona liczy sama.
 window.WYNIKI = [
   { nr: 1, data: "2026-10-04", wolontariusze: 2, zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/10/04/gorskie-5-km-9-x-kopa-cwila,130638/", wyniki: [
@@ -111,7 +113,7 @@ window.WYNIKI = [
     { imie: "Sławomir Kurzawa", klub: "100 Marathon Club Polska", plec: "M", czas: "36:44" },
     { imie: "Urszula Olczak", klub: "UMCS Biega", plec: "K", czas: "43:30" }
   ] },
-  { nr: 9, data: "2026-12-06", zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/12/06/gorskie-5-km-9-x-kopa-cwila-9,136486/", wyniki: [
+  { nr: 9, data: "2026-12-06", bezRekordow: true, uwaga: "Freestyle Run – oblodzona trasa, czasy nie liczą się do rekordów.", zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/12/06/gorskie-5-km-9-x-kopa-cwila-9,136486/", wyniki: [
     { imie: "Marek Primik", klub: "Vege Runners", plec: "M", czas: "22:20" },
     { imie: "Tomasz Czechoski", klub: "RunFoto Team", plec: "M", czas: "22:53" },
     { imie: "Magdalena Perchaluk", klub: "RunFoto Team", plec: "K", czas: "25:34" },

@@ -4,6 +4,37 @@
 
 window.AKTUALNOSCI = [
   {
+    data: '2026-12-06',
+    tytul: 'Bieg #9: Freestyle Run na lodzie',
+    zajawka: 'Lód na trasie, więc zamiast 9 × Kopa Cwila – Freestyle Run. 15 osób na mecie i bonusowa klasyfikacja w czapkach Mikołaja.',
+    tresc: 'Trzeci najlepszy wynik frekwencyjny – 15 uczestników 😎\n\n'
+      + 'Dziś pogoda postanowiła dorzucić nam dodatkową konkurencję – jazdę figurową na lodzie! ⛸️😂 '
+      + 'Dlatego klasyczne 9 × Kopa Cwila musiało ustąpić miejsca formule **FREESTYLE RUN**.\n\n'
+      + 'Zadanie było proste: pokonać 5 km wokół Kopy, wybierając trasę i sposób biegania tak, by dotrzeć do mety w jednym kawałku! 😁 '
+      + 'Jedni postawili na płaskie odcinki, inni przeplatali je podbiegami, a najtwardsi… tłukli w górę i w dół po trawiastym zboczu! '
+      + 'Każdy biegał po swojemu, ale cel był wspólny – 5 km zaliczone, kontuzje na zero! 💪\n\n'
+      + 'Na „Kopie” debiutowali: Wojciech Bieńkowski, Władysław Piotr Czaja, Rafał Belkiewicz, Gaweł Boguta.\n\n'
+      + 'Pierwsza trójka dziewczyn 🏆\n'
+      + '🥇 Magdalena Perchaluk (25:34)\n'
+      + '🥈 Karolina Rybarska (31:15)\n'
+      + '🥉 Katrin Be (39:16)\n\n'
+      + 'Pierwsza trójka chłopaków 🏆\n'
+      + '🥇 Marek Primik (22:20)\n'
+      + '🥈 Tomasz Czechoski (22:53)\n'
+      + '🥉 Kamil Tenderenda (27:52)\n\n'
+      + '🎅 **Bonusowa klasyfikacja dla biegających w czapce Mikołaja!** Czapka na głowie = dodatkowa szansa na podium! 😁 Klasyfikacje się nie dublują 😉\n\n'
+      + 'Dziewczyny:\n'
+      + '🥇 Angela Kołowiecka ex aequo\n'
+      + '🥇 Karolina Kundys ex aequo\n\n'
+      + 'Chłopaki:\n'
+      + '🥇 Wojciech Bieńkowski\n'
+      + '🥈 Darek Knychas\n'
+      + '🥉 Władysław Piotr Czaja\n\n'
+      + 'Foto: RunFoto 📷\n\n'
+      + 'Kto ma ochotę na kolejną rundę? Widzimy się za tydzień – w niedzielę 13 grudnia o 11:00! 💪 **Edycja z kokosownikiem** 🔥\n\n'
+      + '[Pełne wyniki biegu #9](wyniki.html#bieg-9)',
+  },
+  {
     data: '2026-12-02',
     tytul: 'Regulamin Zimowego Grand Prix',
     zajawka: '13 niedzielnych biegów od 20 grudnia do 14 marca. Liczy się szybkość, ale regularność jeszcze bardziej!',
