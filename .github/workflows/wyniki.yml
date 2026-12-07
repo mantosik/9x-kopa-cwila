@@ -1,0 +1,71 @@
+# Pobiera wyniki z enduhub.com i publikuje je na stronie.
+# Uruchamia się w niedziele o 14, 16, 18 i 20 czasu polskiego
+# (można też ręcznie: zakładka Actions → „Wyniki z enduhub” → Run workflow).
+# Gdy wyniki z dzisiejszą datą już są w dane/wyniki.js, kolejne niedzielne
+# uruchomienia są pomijane – wyniki pobierają się raz w tygodniu.
+#
+# GitHub liczy cron w UTC, dlatego są dwa harmonogramy – zimowy (UTC+1)
+# i letni (UTC+2) – a pierwszy krok sprawdza, który z nich obowiązuje dzisiaj.
+
+name: Wyniki z enduhub
+
+on:
+  schedule:
+    - cron: '0 13,15,17,19 * * 0' # czas zimowy (CET)
+    - cron: '0 12,14,16,18 * * 0' # czas letni (CEST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wyniki
+  cancel-in-progress: false
+
+jobs:
+  pobierz:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sprawdź strefę czasową
+        id: pora
+        env:
+          HARMONOGRAM: ${{ github.event.schedule }}
+        run: |
+          if [ -z "$HARMONOGRAM" ]; then echo "uruchom=tak" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$(TZ=Europe/Warsaw date +%z)" = "+0100" ]; then OCZEKIWANY='0 13,15,17,19 * * 0'; else OCZEKIWANY='0 12,14,16,18 * * 0'; fi
+          if [ "$HARMONOGRAM" = "$OCZEKIWANY" ]; then echo "uruchom=tak" >> "$GITHUB_OUTPUT"; else echo "Nie ta pora roku – pomijam."; fi
+
+      - uses: actions/checkout@v4
+        if: steps.pora.outputs.uruchom == 'tak'
+
+      # Jeśli wyniki z dzisiejszą datą już są na stronie, kolejne niedzielne
+      # uruchomienia nic nie robią. Ręczne uruchomienie zawsze pobiera wyniki.
+      - name: Sprawdź, czy dzisiejsze wyniki już są
+        id: dzis
+        if: steps.pora.outputs.uruchom == 'tak'
+        run: |
+          DZIS=$(TZ=Europe/Warsaw date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && grep -q "data: \"$DZIS\"" dane/wyniki.js; then
+            echo "Wyniki z $DZIS już są na stronie – pomijam."
+          else
+            echo "pobierz=tak" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.dzis.outputs.pobierz == 'tak'
+        with:
+          node-version: 22
+
+      - name: Pobierz wyniki
+        if: steps.dzis.outputs.pobierz == 'tak'
+        run: node narzedzia/pobierz-z-enduhub.mjs
+
+      - name: Zapisz zmiany
+        if: steps.dzis.outputs.pobierz == 'tak'
+        run: |
+          if git diff --quiet -- dane/wyniki.js; then echo "Brak nowych wyników."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898333+github-actions[bot]@users.noreply.github.com'
+          git add dane/wyniki.js
+          git commit -m 'Update results from enduhub'
+          git push
