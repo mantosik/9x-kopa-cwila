@@ -22,6 +22,7 @@ window.USTAWIENIA = {
     '2026-12-20': { nazwa: 'Edycja Świąteczna · start Zimowego Grand Prix', opis: 'Pierwszy bieg [Zimowego Grand Prix](regulamin.html#grand-prix).' },
     '2026-12-27': { nazwa: 'Edycja Sylwestrowa', opis: 'Można już zacząć świętowanie, ale najpierw 9 podbiegów!' },
     '2027-01-03': { nazwa: 'Edycja Noworoczna', opis: 'Nowy rok, nowe postanowienia i ta sama Kopa.' },
+    '2027-01-10': {}, // pusty wpis = "Zwykła niedziela" zamiast "Szukamy wolontariuszy"
     '2027-02-14': { nazwa: 'Edycja Walentynkowa', opis: 'Dodatkowa klasyfikacja dla biegających par – formalnych i nieformalnych! Już możecie rozglądać się za partnerem lub partnerką.' },
     '2027-03-07': { nazwa: 'Dzień Kobiet · panowie biegną HARD', opis: 'Panowie biegną dystans „Hard”: dodatkowe 500 m i 20 m przewyższenia.' },
     '2027-03-14': { nazwa: 'Finał Zimowego Grand Prix', opis: 'Ostatni, 13. bieg [Zimowego Grand Prix](regulamin.html#grand-prix).' },
