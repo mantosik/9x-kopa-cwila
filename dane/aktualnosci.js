@@ -4,6 +4,22 @@
 
 window.AKTUALNOSCI = [
   {
+    data: '2026-12-10',
+    tytul: 'Edycja z koksownikiem i nowości w regulaminie',
+    zajawka: 'W niedzielę 13 grudnia grzejemy się przy koksowniku. W regulaminie: trasa alternatywna, miejsce zbiórki na złą pogodę i edycje specjalne na zgłoszenie.',
+    tresc: 'Do najbliższego spotkania na Kopie zostały już tylko 3 dni! W niedzielę 13 grudnia o 11:00 biegniemy w ramach **edycji z koksownikiem** 🔥 – a pogoda powinna być lepsza niż ostatnio 😉\n\n'
+      + 'Po biegu historyczny moment – **pierwsza dekoracja za frekwencję** w dotychczasowych edycjach 🏅👏 A już od 20 grudnia rozpoczynamy 13-tygodniową batalię w [Zimowym Grand Prix – 9 × Kopa Cwila](regulamin.html#grand-prix) ❄️💪\n\n'
+      + 'Od 10:00 na Kopie trening będzie miał również Warszawski Trail na Kopie Cwila vol. 10 – jesteśmy dogadani i nie będziemy sobie przeszkadzać, a może uda nam się „po koleżeńsku” współpracować 😉\n\n'
+      + 'Oprócz biegaczy serdecznie zapraszamy również wolontariuszy do pomocy przy biegu. Każda para rąk mile widziana! 😊 [Jak pomóc?](wolontariat.html)\n\n'
+      + '📢 **Aktualizacja regulaminu – kilka nowości:**\n\n'
+      + '🔹 **Trasa i pogoda** – biegamy asfaltem i chodnikiem, ale przy oblodzeniu lub trudnych warunkach pogodowych możliwa jest zmiana trasy na alternatywną (około 5 km).\n\n'
+      + '🔹 **Miejsce zbiórki** – przy wyjątkowo niesprzyjającej pogodzie spotykamy się pod wiaduktem ul. Dolina Służewiecka, około 150 m od startu/mety. Start i meta pozostają bez zmian.\n\n'
+      + '🔹 **Niepełnoletni** – mogą startować za zgodą rodziców lub opiekunów prawnych.\n\n'
+      + '🔹 **Dodatkowe nagrody** – mogą pojawić się nowe klasyfikacje i niespodzianki. Nie tylko najszybsi mają szansę! 😉\n\n'
+      + '🔹 **Edycje specjalne** – masz urodziny, imieniny, hobby, talent albo pomysł na nietypową niedzielę? Zgłoś to! Możemy wspólnie przygotować tematyczną edycję biegu 🎨🎤🎂\n\n'
+      + '[Pełny regulamin](regulamin.html) · [Kalendarz najbliższych spotkań](kalendarz.html)',
+  },
+  {
     data: '2026-12-06',
     tytul: 'Bieg #9: Freestyle Run na lodzie',
     zajawka: 'Lód na trasie, więc zamiast 9 × Kopa Cwila – Freestyle Run. 15 osób na mecie i bonusowa klasyfikacja w czapkach Mikołaja.',
@@ -31,7 +47,7 @@ window.AKTUALNOSCI = [
       + '🥈 Darek Knychas\n'
       + '🥉 Władysław Piotr Czaja\n\n'
       + 'Foto: RunFoto 📷\n\n'
-      + 'Kto ma ochotę na kolejną rundę? Widzimy się za tydzień – w niedzielę 13 grudnia o 11:00! 💪 **Edycja z kokosownikiem** 🔥\n\n'
+      + 'Kto ma ochotę na kolejną rundę? Widzimy się za tydzień – w niedzielę 13 grudnia o 11:00! 💪 **Edycja z koksownikiem** 🔥\n\n'
       + '[Pełne wyniki biegu #9](wyniki.html#bieg-9)',
   },
   {
