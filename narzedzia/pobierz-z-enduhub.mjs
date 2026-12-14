@@ -76,11 +76,14 @@ function wczytajReczne() {
 }
 
 const lista = await pobierz(LISTA);
-// Adres edycji: /pl/wyniki/bieganie/RRRR/MM/DD/gorskie-5-km-9-x-kopa-cwila-NR,ID/  (pierwsza edycja bez "-NR")
-const WZOR_EDYCJI = /href="(\/pl\/wyniki\/bieganie\/(\d{4})\/(\d\d)\/(\d\d)\/gorskie-5-km-9-x-kopa-cwila(?:-(\d+))?,\d+\/)"/g;
+// Adres edycji: /pl/wyniki/bieganie/RRRR/MM/DD/gorskie-5-km-9-x-kopa-cwila-NR,ID/
+// Zapis bywa różny ("5-km" albo "5km", z numerem edycji albo bez), więc numer
+// edycji wynika z kolejności dat, a nie z adresu.
+const WZOR_EDYCJI = /href="(\/pl\/wyniki\/bieganie\/(\d{4})\/(\d\d)\/(\d\d)\/gorskie-5-?km-9-x-kopa-cwila(?:-\d+)?,\d+\/)"/g;
 const edycje = [...new Map([...lista.matchAll(WZOR_EDYCJI)].map((m) =>
-  [m[1], { url: BASE + m[1], data: `${m[2]}-${m[3]}-${m[4]}`, nr: Number(m[5] || 1) }])).values()]
-  .sort((a, b) => a.nr - b.nr);
+  [m[1], { url: BASE + m[1], data: `${m[2]}-${m[3]}-${m[4]}` }])).values()]
+  .sort((a, b) => a.data.localeCompare(b.data))
+  .map((e, i) => ({ ...e, nr: i + 1 }));
 
 if (lista.includes('page=2')) console.warn('! Lista zawodów ma więcej stron – sprawdź, czy wszystkie edycje zostały pobrane.');
 
