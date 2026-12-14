@@ -1,14 +1,20 @@
 // Strona wyników. Zakładka wybierana jest z adresu:
 //   wyniki.html            → ostatni bieg
 //   wyniki.html#bieg-42    → bieg nr 42
-//   wyniki.html#rankingi   → rankingi wszech czasów
+//   wyniki.html#rankingi   → rankingi wszech czasów (frekwencja: bieżąca seria)
+//   wyniki.html#rankingi-s2 → frekwencja w serii 2 (biegi #11–20)
+//   wyniki.html#rankingi-calosc → frekwencja ze wszystkich biegów
 document.addEventListener('DOMContentLoaded', () => {
   const S = window.Strona;
   const { esc } = S;
   const d = S.przygotujDane();
   const ostatniNr = d.ostatni ? d.ostatni.nr : 0;
 
-  const stan = { zakladka: 'bieg', nr: ostatniNr, szukaj: '', plec: 'wszyscy' };
+  const DLUGOSC_SERII = 10;
+  const ostatniaSeria = Math.max(1, Math.ceil(ostatniNr / DLUGOSC_SERII));
+
+  // seria: numer serii albo 0 = wszystkie biegi
+  const stan = { zakladka: 'bieg', nr: ostatniNr, szukaj: '', plec: 'wszyscy', seria: ostatniaSeria };
 
   // ---------- zakładka: wyniki biegu ----------
 
@@ -72,13 +78,59 @@ document.addEventListener('DOMContentLoaded', () => {
     const rankingi = [
       { tytul: 'Najszybsze kobiety', html: top10(zRekordem.filter((p) => p.kobieta).sort(poRekordzie), (p) => S.formatCzas(p.rekord)) },
       { tytul: 'Najszybsi mężczyźni', html: top10(zRekordem.filter((p) => !p.kobieta).sort(poRekordzie), (p) => S.formatCzas(p.rekord)) },
-      { tytul: 'Najwięcej biegów', html: top10([...d.biegacze].sort((a, b) => b.liczba - a.liczba), (p) => p.liczba) },
     ];
     S.wstaw('rankingi', rankingi.map((r) => `
       <div class="karta karta--lista">
         <div class="karta__tytul">${r.tytul}</div>
         ${r.html}
-      </div>`).join(''));
+      </div>`).join('') + '<div class="karta karta--lista" id="frekwencja"></div>');
+    pokazFrekwencje();
+  }
+
+  // ---------- frekwencja: całość albo seria 10 biegów ----------
+
+  function pokazFrekwencje() {
+    const seria = Math.min(stan.seria, ostatniaSeria);
+    const od = (seria - 1) * DLUGOSC_SERII + 1, doNr = seria * DLUGOSC_SERII;
+    const biegi = seria ? d.biegi.filter((b) => b.nr >= od && b.nr <= doNr) : d.biegi;
+    const zamknieta = seria > 0 && ostatniNr >= doNr;
+
+    const liczby = new Map();
+    biegi.forEach((b) => b.wyniki.forEach((w) => liczby.set(w.imie, (liczby.get(w.imie) || 0) + 1)));
+    const lista = [...liczby].map(([imie, liczba]) => ({ imie, liczba }))
+      .sort((a, b) => b.liczba - a.liczba || a.imie.localeCompare(b.imie, 'pl'));
+
+    // Miejsca ex aequo; po 10. miejscu dopisujemy osoby z tym samym wynikiem
+    // (do 5 osób, resztę zliczamy w jednej linii).
+    lista.forEach((p, i) => { p.poz = i && p.liczba === lista[i - 1].liczba ? lista[i - 1].poz : i + 1; });
+    const prog = lista.length > 10 ? lista[9].liczba : 0;
+    const remisy = lista.slice(10).filter((p) => p.liczba === prog);
+    const pokazani = lista.slice(0, 10).concat(remisy.length <= 5 ? remisy : []);
+    const reszta = remisy.length > 5 ? remisy.length : 0;
+
+    const wartosc = (p) => (seria ? `${p.liczba}/${biegi.length}` : String(p.liczba));
+    const wiersze = pokazani.map((p) => {
+      const komplet = zamknieta && p.liczba === biegi.length;
+      return `
+      <div class="pozycja">
+        <span class="pozycja__nr">${p.poz}</span>
+        <span class="pozycja__imie pozycja__imie--z-odznaka"><span>${esc(p.imie)}</span>${komplet ? '<span class="odznaka odznaka--komplet">Komplet</span>' : ''}</span>
+        <span class="pozycja__wartosc">${esc(wartosc(p))}</span>
+      </div>`;
+    }).join('');
+
+    const pigulki = [0, ...Array.from({ length: ostatniaSeria }, (_, i) => i + 1)].map((n) => `
+      <a href="#rankingi-${n ? 's' + n : 'calosc'}" class="pigulka pigulka--filtr${n === seria ? ' pigulka--aktywna' : ''}">${n ? 'Seria ' + n : 'Całość'}</a>`).join('');
+
+    const opis = !seria ? 'Wszystkie biegi'
+      : `Biegi #${od}–${doNr} · ${zamknieta ? 'seria zakończona' : `rozegrano ${biegi.length} z ${DLUGOSC_SERII}`}`;
+
+    S.wstaw('frekwencja', `
+      <div class="karta__tytul">Najwięcej biegów</div>
+      <div class="pigulki frekwencja__serie">${pigulki}</div>
+      <p class="frekwencja__opis">${opis}</p>
+      ${wiersze || '<div class="pozycja"><span></span><span class="pozycja__imie">Brak biegów w tej serii.</span><span></span></div>'}
+      ${reszta ? `<p class="frekwencja__opis">i jeszcze ${reszta} ${reszta < 5 ? 'osoby' : 'osób'} z wynikiem ${esc(wartosc({ liczba: prog }))}</p>` : ''}`);
   }
 
   // ---------- przełączanie zakładek ----------
@@ -87,7 +139,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const h = location.hash.slice(1);
     const m = h.match(/^bieg-(\d+)$/);
     if (m) { stan.zakladka = 'bieg'; stan.nr = Number(m[1]); }
-    else if (h === 'rankingi') stan.zakladka = h;
+    else if (h.startsWith('rankingi')) {
+      stan.zakladka = 'rankingi';
+      const s = h.match(/^rankingi-s(\d+)$/);
+      stan.seria = h === 'rankingi-calosc' ? 0 : s ? Math.max(1, Number(s[1])) : ostatniaSeria;
+    }
     else stan.zakladka = 'bieg';
 
     document.querySelectorAll('[data-zakladka]').forEach((el) => el.setAttribute('aria-selected', String(el.dataset.zakladka === stan.zakladka)));

@@ -488,6 +488,11 @@ a.tabela__wiersz:hover { background: var(--hover-wiersz); color: inherit; }
 .rankingi .karta--lista { padding: 6px 20px 10px; }
 .rankingi .pozycja { padding: 10px 0; }
 .rankingi .pozycja__imie { font-weight: 500; }
+.pozycja__imie--z-odznaka { display: flex; align-items: center; gap: 8px; }
+.pozycja__imie--z-odznaka > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.odznaka--komplet { background: var(--zielony); color: #fff; }
+.frekwencja__serie { padding-bottom: 6px; }
+.frekwencja__opis { margin: 0; padding: 4px 0 8px; font-size: 14px; color: var(--szary); }
 
 
 /* ---------- 9c. Archiwum ---------- */
