@@ -77,7 +77,9 @@
           w.debiut = p.liczba === 1;
           // Bieg poza rekordami (np. zmieniona trasa): liczy się do frekwencji i debiutów, ale nie do rekordów.
           if (b.bezRekordow) return;
-          w.rekordZyciowy = p.liczba > 1 && w.czas < p.rekord;
+          // Życiówka tylko wtedy, gdy był już wcześniej czas liczony do rekordów
+          // (sam wcześniejszy start w biegu poza rekordami się nie liczy).
+          w.rekordZyciowy = Number.isFinite(p.rekord) && w.czas < p.rekord;
           if (w.rekordZyciowy) w.poprawa = p.rekord - w.czas;
           p.rekord = Math.min(p.rekord, w.czas);
         });
