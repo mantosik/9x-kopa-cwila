@@ -4,6 +4,31 @@
 
 window.AKTUALNOSCI = [
   {
+    data: '2026-12-13',
+    tytul: 'Bieg #10: Jubileusz przy koksowniku',
+    zajawka: 'Dziesiąty bieg na Kopie! 14 osób i pierwszy raz idealny parytet – 7 biegaczek i 7 biegaczy. Pierwsze podium frekwencji za biegi 1–10.',
+    tresc: '🔥 **Edycja z koksownikiem** – było gorąco nie tylko na podbiegach 📸\n\n'
+      + 'Na starcie 14 uczestników i po raz pierwszy w historii naszych biegów **idealny parytet – 7 biegaczek i 7 biegaczy!** 🏃‍♀️🏃‍♂️⚖️\n\n'
+      + '👋 Na „Kopie” debiutowali: Zuza Ziajko, Eliza Bujnowska i Piotr Zych. Witamy w naszej biegowej ekipie! 😊\n\n'
+      + 'Pierwsza trójka dziewczyn 🏆\n'
+      + '🥇 Angela Kołowiecka (31:20)\n'
+      + '🥈 Zuza Ziajko (33:10)\n'
+      + '🥉 Katrin Be (33:42)\n\n'
+      + 'Pierwsza trójka chłopaków 🏆\n'
+      + '🥇 Marek Primik (23:53)\n'
+      + '🥈 Rafał Belkiewicz (24:22)\n'
+      + '🥉 Adam Dąbrowski (26:22)\n\n'
+      + '🎉 **Za nami jubileuszowy – 10. bieg!** Z tej okazji inaugurujemy nową świecką tradycję – po każdej serii 10 kolejnych biegów będziemy nagradzać najbardziej wytrwałych i systematycznych uczestników naszych niedzielnych spotkań 🏅\n\n'
+      + '🏆 **Pierwsze podium frekwencji (biegi 1–10):**\n'
+      + '🥇 Karolina Rybarska – 10/10 startów\n'
+      + '🥈 Darek Knychas – 9/10 startów\n'
+      + '🥉 Sławomir Kurzawa – 7/10 startów\n\n'
+      + '📊 Kolejna klasyfikacja frekwencji obejmie biegi nr 11–20, więc wszyscy zaczynają od zera! 💪 Bo na Kopie liczy się nie tylko tempo, ale i konsekwencja!\n\n'
+      + 'Foto i wolontariat: Darek Knychas 📷\n\n'
+      + 'Kto ma ochotę na kolejną rundę? Widzimy się za tydzień – w niedzielę 20 grudnia o 11:00! 💪 **Edycja Świąteczna** 🎄 oraz start [Zimowego Grand Prix – 9 × Kopa Cwila](regulamin.html#grand-prix) ❄️🏆\n\n'
+      + '[Pełne wyniki biegu #10](wyniki.html#bieg-10)',
+  },
+  {
     data: '2026-12-10',
     tytul: 'Edycja z koksownikiem i nowości w regulaminie',
     zajawka: 'W niedzielę 13 grudnia grzejemy się przy koksowniku. W regulaminie: trasa alternatywna, miejsce zbiórki na złą pogodę i edycje specjalne na zgłoszenie.',

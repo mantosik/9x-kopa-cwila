@@ -130,7 +130,7 @@ window.WYNIKI = [
     { imie: "Angela Kołowiecka", klub: "Vege Runners", plec: "K", czas: "50:47" },
     { imie: "Karolina Kundys", klub: "Ultra Dystans", plec: "K", czas: "50:47" }
   ] },
-  { nr: 10, data: "2026-12-13", zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/12/13/gorskie-5km-9-x-kopa-cwila,136977/", wyniki: [
+  { nr: 10, data: "2026-12-13", wolontariusze: 1, zrodlo: "https://enduhub.com/pl/wyniki/bieganie/2026/12/13/gorskie-5km-9-x-kopa-cwila,136977/", wyniki: [
     { imie: "Marek Primik", klub: "Vege Runners", plec: "M", czas: "23:53" },
     { imie: "Rafał Belkiewicz", klub: "Kabaty Ultra", plec: "M", czas: "24:22" },
     { imie: "Adam Dąbrowski", klub: "Bractwo Biegowe BGK", plec: "M", czas: "26:22" },
