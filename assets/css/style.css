@@ -373,8 +373,7 @@ h1, h2, h3, p { margin: 0; }
 .edycja--najblizsza { background: var(--ciemny); color: var(--tlo); }
 .edycja__nr { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--szary); }
 .edycja__data { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-.edycja__dzien { font-size: 14px; color: var(--szary); }
-.edycja--najblizsza .edycja__nr, .edycja--najblizsza .edycja__dzien { color: var(--mietowy); }
+.edycja--najblizsza .edycja__nr { color: var(--mietowy); }
 .edycja__uwaga { font-size: 14px; font-weight: 600; padding-top: 6px; }
 
 .start-kolumny {
