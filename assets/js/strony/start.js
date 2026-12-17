@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="edycja${k === 0 ? ' edycja--najblizsza' : ''}">
         <span class="edycja__nr">Bieg #${nr}</span>
         <span class="edycja__data">${S.formatData(data, false)}</span>
-        <span class="edycja__dzien">niedziela, ${esc(U.godzina)}</span>
+        <span class="edycja__dzien">niedziela, ${esc(specjalny?.godzina || U.godzina)}</span>
         <span class="edycja__uwaga">${esc(uwaga)}</span>
       </div>`;
   });

@@ -4,6 +4,33 @@
 
 window.AKTUALNOSCI = [
   {
+    data: '2026-12-17',
+    tytul: 'Edycja Świąteczna, start Grand Prix i kalendarz do kwietnia',
+    zajawka: 'W niedzielę 20 grudnia startuje Zimowe Grand Prix. Do tego pełna rozpiska edycji specjalnych aż do Prima Aprilis – będzie sportowo, świątecznie, smacznie i absurdalnie!',
+    tresc: 'Do kolejnego spotkania na Kopie zostały już tylko 3 dni! 😉 W niedzielę 20 grudnia o 11:00 przed nami 🎄 **Edycja Świąteczna** oraz **inauguracja 13-etapowej batalii w ramach [Zimowego Grand Prix – 9 × Kopa Cwila](regulamin.html#grand-prix)** 🏆❄️\n\n'
+      + 'Serdecznie zapraszamy również wolontariuszy do pomocy przy organizacji biegu. Każda para rąk mile widziana! 🔥 [Jak pomóc?](wolontariat.html)\n\n'
+      + '📌 **Kalendarz najbliższych niedziel** – będzie sportowo, świątecznie, smacznie, a momentami nawet nieco absurdalnie! 🤪\n\n'
+      + '🎄 **20.12 – bieg #11 – Edycja Świąteczna.** Start Zimowego Grand Prix! Rozpoczynamy spalanie świątecznych kalorii jeszcze przed świętami 🎅\n\n'
+      + '🎆 **27.12 – bieg #12 – Edycja Sylwestrowa.** Żegnamy biegowo stary rok, a na mecie strzelają korki od szampana! 🍾🥂\n\n'
+      + '🎉 **3.01 – bieg #13 – Edycja Noworoczna.** W nowy rok wbiegamy tanecznym krokiem! 💃🕺\n\n'
+      + '🐌 **10.01 – bieg #14 – Edycja Ślimaka.** Dodatkowe wyróżnienie dla zawodniczki i zawodnika, którzy trasę pokonają najdokładniej, najspokojniej i… w najdłuższym czasie! Wreszcie nie trzeba się spieszyć! 😉\n\n'
+      + '🧸 **17.01 – bieg #15 – Edycja Kubusia Puchatka.** Na mecie herbata z miodem, a może i odrobina pitnego trójniaka? W końcu małe co nieco należy się każdemu! 🍯\n\n'
+      + '👵👴 **24.01 – bieg #16 – Edycja na Dzień Babci i Dziadka.** Dodatkowa klasyfikacja dla wszystkich Babć i Dziadków – niezależnie od wieku! Wnuki mogą kibicować, a dziadkowie pokażą, jak się biega! 😉\n\n'
+      + '🏅 **31.01 – bieg #17 – Edycja z medalami.** Każdy uczestnik otrzyma medal! Tylko… z jakiego biegu? Niech to pozostanie tajemnicą/niespodzianką! 🤫\n\n'
+      + '🍩 **7.02 – bieg #18 – Edycja Pączkowo-Karnawałowa.** 9 podbiegów, 9 zbiegów – pączki na mecie i ani grama wyrzutów sumienia! Kalorie tego dnia nie obowiązują! 🎭\n\n'
+      + '❤️ **14.02 – bieg #19 – Edycja Walentynkowa.** Dodatkowa klasyfikacja dla biegających par – formalnych i nieformalnych! Bo prawdziwa miłość przetrwa nawet dziewięć podbiegów i odwieczny dylemat: biec razem czy po życiówkę? 💘😉\n\n'
+      + '📊 **21.02 – bieg #20 – Edycja Frekwencyjna.** Po biegu dodatkowo nagrodzimy 3 osoby z największą frekwencją w biegach nr 11–20. Tym razem liczy się nie tylko szybkość, ale przede wszystkim systematyczność! 🏆\n\n'
+      + '🎂 **28.02 – bieg #21 – Edycja Urodzinowa.** Poszukujemy biegaczek i biegaczy spod znaku Ryb! 🐟 Sprawdzimy, jak Ryby radzą sobie w górach! 😉\n\n'
+      + '🌷 **7.03 – bieg #22 – Edycja na Dzień Kobiet.** Tym razem panowie pobiegną w wersji „HARD” – dodatkowe +500 m i +20 m przewyższenia! 😁\n\n'
+      + '🏆 **14.03 – bieg #23 – Wielki Finał Zimowego Grand Prix.** Ostatnia szansa na punkty, poprawę pozycji i zapisanie się w historii Kopy! 💪\n\n'
+      + '🌱 **21.03 – bieg #24 – Start Wiosennego Grand Prix.** Wiosnę witamy oczywiście na biegowo! A po biegu uroczysta dekoracja zwycięzców Zimowego Grand Prix! 🏆🏅👏\n\n'
+      + '🐣 **28.03 – bieg #25 – Edycja Wielkanocna.** ⚠️ **Uwaga – wyjątkowo start o godz. 17:00!** Najpierw rodzinne śniadanie, potem świąteczny obiad, a na deser… 9 × Kopa Cwila! 🐇🏃‍♀️🏃‍♂️ Żurek, mazurki i serniki same się nie spalą! 😉\n\n'
+      + '🤡 **4.04 – bieg #26 – Edycja Primaaprilisowa.** Trochę sobie pożartujemy, trochę namieszamy i… pobiegniemy w przeciwnym kierunku! Sprawdzimy, czy Kopa z drugiej strony jest równie stroma! 🔄😂\n\n'
+      + '💡 **Macie własne pomysły?** Czekamy na Wasze propozycje podczas niedzielnych spotkań na Kopie! Edycje od 17 stycznia traktujemy na razie jako wpisane ołówkiem – gumka do ścierania jest w pogotowiu! ✏️😉\n\n'
+      + 'Co niedziela. Bezpłatnie. Z przewyższeniami i przymrużeniem oka! 😉 Do zobaczenia na Kopie! 🏃‍♀️🏃‍♂️⛰️🔥\n\n'
+      + '[Kalendarz](kalendarz.html) · [Regulamin Grand Prix](regulamin.html#grand-prix)',
+  },
+  {
     data: '2026-12-13',
     tytul: 'Bieg #10: Jubileusz przy koksowniku',
     zajawka: 'Dziesiąty bieg na Kopie! 14 osób i pierwszy raz idealny parytet – 7 biegaczek i 7 biegaczy. Pierwsze podium frekwencji za biegi 1–10.',
