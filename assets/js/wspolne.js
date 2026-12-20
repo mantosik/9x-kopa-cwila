@@ -148,11 +148,18 @@
     return o;
   };
 
+  // Rekord z wyników albo – dopóki wyników danego biegu nie ma – szybszy rekord wstępny z ustawień
+  // (wtedy r.wstepny = true).
   const rekordyTrasy = () => {
     const d = przygotujDane();
+    const ostatniNr = d.ostatni ? d.ostatni.nr : 0;
+    const zWstepnym = (r, kobieta) => (U.rekordyWstepne || [])
+      .filter((x) => x.nr > ostatniNr && /^k/i.test(x.plec) === kobieta)
+      .map((x) => ({ imie: x.imie, czas: czasNaSekundy(x.czas), nr: x.nr, wstepny: true }))
+      .reduce((best, x) => (!best || x.czas < best.czas ? x : best), r);
     return [
-      { opis: 'Rekord trasy · kobiety', r: d.rekordK },
-      { opis: 'Rekord trasy · mężczyźni', r: d.rekordM },
+      { opis: 'Rekord trasy · kobiety', r: zWstepnym(d.rekordK, true) },
+      { opis: 'Rekord trasy · mężczyźni', r: zWstepnym(d.rekordM, false) },
     ].filter((x) => x.r);
   };
 

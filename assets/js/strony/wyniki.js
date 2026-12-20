@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="rekord-karta">
         <span class="etykieta">${opis}</span>
         <span class="mono">${S.formatCzas(r.czas)}</span>
-        <span>${esc(r.imie)} · bieg #${r.nr}</span>
+        <span>${esc(r.imie)} · bieg #${r.nr}${r.wstepny ? ' · wstępnie' : ''}</span>
       </div>`).join(''));
 
     const top10 = (lista, wartosc) => lista.slice(0, 10).map((p, i) => S.wierszPozycji(i + 1, p.imie, wartosc(p))).join('');

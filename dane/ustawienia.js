@@ -37,6 +37,13 @@ window.USTAWIENIA = {
     '2027-04-04': { nazwa: 'Edycja Primaaprilisowa', opis: 'Trochę sobie pożartujemy, trochę namieszamy i… pobiegniemy w przeciwnym kierunku! Sprawdzimy, czy Kopa z drugiej strony jest równie stroma!' },
   },
 
+  // Rekordy trasy z biegu, którego wyników jeszcze nie ma w dane/wyniki.js (np. ogłoszone po biegu).
+  // Pokazują się z dopiskiem "wstępnie" tylko do czasu, aż wyniki tego biegu trafią do wyniki.js –
+  // potem strona sama bierze rekord z wyników, a wpis można usunąć. plec: 'K' albo 'M'.
+  rekordyWstepne: [
+    { nr: 11, plec: 'M', imie: 'Adam Wójcik', czas: '19:45' },
+  ],
+
   // Cykle Grand Prix – biegi w tych datach (od–do włącznie) Kalendarz oznacza jako "GP 1/13" itd.
   grandPrix: [
     { nazwa: 'Zimowe Grand Prix', od: '2026-12-20', do: '2027-03-14' },

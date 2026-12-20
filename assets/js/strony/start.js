@@ -41,13 +41,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const powitanie = debiuty.length
       ? `<p class="debiuty"><strong>Pierwszy raz z nami:</strong> ${debiuty.map((w) => esc(w.imie)).join(', ')}</p>`
       : '';
-    S.wstaw('gratulacje', (listaPB ? `<div class="karta karta--lista">${listaPB}</div>${wiecej}` : '<span class="drobny">Tym razem bez nowych życiówek.</span>') + powitanie);
+    // Gdy kolejny bieg już się odbył, a jego wyników jeszcze nie ma – zaznaczamy, skąd są życiówki
+    const czekamy = d.bezWynikow
+      ? `<p class="czekamy">Życiówki z biegu #${b.nr}. Czekamy na wyniki biegu #${d.bezWynikow.nr}.</p>`
+      : '';
+    S.wstaw('gratulacje', czekamy + (listaPB ? `<div class="karta karta--lista">${listaPB}</div>${wiecej}` : '<span class="drobny">Tym razem bez nowych życiówek.</span>') + powitanie);
   }
 
   // Rekordy trasy
   S.wstaw('rekordy-trasy', S.rekordyTrasy().map(({ opis, r }) => `
     <div class="rekord-wiersz">
-      <div><small>${opis}</small><strong>${esc(r.imie)}</strong><small>bieg #${r.nr}</small></div>
+      <div><small>${opis}</small><strong>${esc(r.imie)}</strong><small>bieg #${r.nr}${r.wstepny ? ' · wstępnie, czekamy na wyniki' : ''}</small></div>
       <span class="mono">${S.formatCzas(r.czas)}</span>
     </div>`).join(''));
 
