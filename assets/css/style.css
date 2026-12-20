@@ -427,6 +427,8 @@ h1, h2, h3, p { margin: 0; }
 .bieg-pasek__data span:last-child { font-size: 14px; color: var(--szary); }
 .bieg-pasek__data strong { font-size: 14px; font-weight: 600; color: var(--tekst-2); }
 .bieg-pasek__nawigacja { display: flex; gap: 8px; }
+.czekamy { padding: 12px 16px; border-left: 3px solid var(--zielony); background: var(--hover-wiersz); font-size: 15px; color: var(--tekst-2); }
+.czekamy[hidden] { display: none; }
 
 .filtry { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .szukaj {

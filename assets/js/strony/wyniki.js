@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- zakładka: wyniki biegu ----------
 
+  S.pokazCzekamy('czekamy');
+
   function pokazBieg() {
     const b = d.biegi.find((x) => x.nr === stan.nr) || d.ostatni;
     if (!b) return;

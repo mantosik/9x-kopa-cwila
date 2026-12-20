@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   S.wstaw('najblizsze-edycje', edycje.join(''));
 
   // Ostatni bieg
+  S.pokazCzekamy('czekamy');
   const b = d.ostatni;
   if (b) {
     S.wstaw('ostatni-tytul', `Bieg #${b.nr} · ${S.formatData(b.data, false)}`);

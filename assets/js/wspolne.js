@@ -59,6 +59,23 @@
 
   let dane = null;
 
+  // Godzina po starcie biegu z danego dnia (czas lokalny, z godziną z ustawień)
+  function poStarcie(data) {
+    const iso = naISO(data);
+    const [g, min] = (U.biegiSpecjalne?.[iso]?.godzina || U.godzina || '11:00').split(':').map(Number);
+    const [r, m, d] = iso.split('-').map(Number);
+    return new Date(r, m - 1, d, g + 1, min || 0).getTime();
+  }
+
+  // Komunikat "czekamy na wyniki" (do elementu o podanym id); ukryty, gdy nie ma na co czekać
+  function pokazCzekamy(id) {
+    const el = document.getElementById(id);
+    const b = przygotujDane().bezWynikow;
+    if (!el) return;
+    el.hidden = !b;
+    if (b) el.textContent = `Bieg #${b.nr} (${formatData(b.data, false)}) już za nami – czekamy na wyniki z enduhub. Pojawią się tu, gdy tylko zostaną opublikowane.`;
+  }
+
   function przygotujDane() {
     if (dane) return dane;
     const biegacze = new Map();
@@ -95,11 +112,20 @@
     };
 
     const ostatni = biegi[biegi.length - 1];
+    let nastepny = { nr: ostatni ? ostatni.nr + 1 : 1, data: ostatni ? ostatni.data + 7 * DZIEN : Date.now() };
+    // Bieg, który już się odbył (godzinę po starcie), a jego wyników jeszcze nie ma – wtedy
+    // "najbliższy" jest dopiero kolejny.
+    let bezWynikow = null;
+    if (ostatni && Date.now() >= poStarcie(nastepny.data)) {
+      bezWynikow = nastepny;
+      nastepny = { nr: nastepny.nr + 1, data: nastepny.data + 7 * DZIEN };
+    }
     dane = {
       biegi,
       biegacze: [...biegacze.values()],
       ostatni,
-      nastepny: { nr: ostatni ? ostatni.nr + 1 : 1, data: ostatni ? ostatni.data + 7 * DZIEN : Date.now() },
+      bezWynikow,
+      nastepny,
       rekordK: rekord(true),
       rekordM: rekord(false),
     };
@@ -249,7 +275,7 @@
 
   window.Strona = {
     esc, formatCzas, formatData, dataISO, naISO, liczba, DZIEN,
-    przygotujDane, statystykiBiegu, odznaki, rekordyTrasy,
+    przygotujDane, pokazCzekamy, statystykiBiegu, odznaki, rekordyTrasy,
     brakujacyWolontariusze, opisWolontariatu,
     wierszPozycji, statystyka, profilSVG, wstaw,
   };
