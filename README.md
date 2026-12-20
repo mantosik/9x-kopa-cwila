@@ -46,6 +46,7 @@ narzedzia/
 | e-mail, godzinę, nazwę biegu, link FB  | `dane/ustawienia.js` |
 | bieg świąteczny / specjalny (kalendarz) | `dane/ustawienia.js` → `biegiSpecjalne` (`nazwa` + opcjonalny `opis`) |
 | terminy Grand Prix                     | `dane/ustawienia.js` → `grandPrix`, regulamin w `regulamin.html#grand-prix` |
+| klasyfikacja Grand Prix                | nic – liczy się sama z wyników (`wyniki.html#grand-prix`) |
 | obrazek podglądu linku                 | `narzedzia/social-card.html`, potem wygeneruj PNG poleceniem z komentarza w pliku |
 | pytania w FAQ                          | `faq.html` (każde pytanie to blok `<details>`) |
 | opis trasy, kroki „Pierwszy raz”       | `trasa.html`, `pierwszy-raz.html` |

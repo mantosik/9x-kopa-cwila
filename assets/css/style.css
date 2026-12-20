@@ -494,6 +494,10 @@ a.tabela__wiersz:hover { background: var(--hover-wiersz); color: inherit; }
 .odznaka--komplet { background: var(--zielony); color: #fff; }
 .frekwencja__serie { padding-bottom: 6px; }
 .frekwencja__opis { margin: 0; padding: 4px 0 8px; font-size: 14px; color: var(--szary); }
+#gp-opis { padding: 0 0 4px; }
+.gp .pozycja { grid-template-columns: 28px minmax(0, 1fr) auto 72px; }
+.gp .pozycja__wartosc { text-align: right; }
+.gp__starty { font-size: 14px; color: var(--szary); white-space: nowrap; }
 
 
 /* ---------- 9c. Archiwum ---------- */
