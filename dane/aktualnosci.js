@@ -4,6 +4,25 @@
 
 window.AKTUALNOSCI = [
   {
+    data: '2026-12-20',
+    tytul: 'Bieg #11: Wiosenne Święta i dwa rekordy',
+    zajawka: 'Rekord frekwencji – 28 uczestników – i nowy rekord trasy mężczyzn: debiutant Adam Wójcik w 19:45. Ruszyło Zimowe Grand Prix.',
+    tresc: '🎄🐣 **Edycja Świąteczna** – tylko pogoda chyba pomyliła święta! Jeszcze trochę, a zamiast Mikołaja wypatrywalibyśmy wielkanocnego zajączka! 😂☀️\n\n'
+      + '🔥 Dziś na Kopie padły dwa rekordy: **rekord frekwencji – 28 uczestników** oraz **rekord trasy mężczyzn – Adam Wójcik – 19:45!** Adam zadebiutował i od razu przemeblował tabelę rekordów! 🚀\n\n'
+      + '👋 Na Kopie debiutowali: Karolina Sarnowska, Aleksandra Kalinowska, Anna Karłowicz, Julia Chracewicz, Adam Wójcik, Emil Cieślikowski, Mariusz Opieka, Mateusz Sztajnke, Rafal Bujnowski, Przemysław Szafraniec, Adam Chracewicz. Witamy w gronie miłośników niedzielnego podbiegania! ⛰️😉\n\n'
+      + 'Pierwsza trójka dziewczyn 🏆\n'
+      + '🥇 Angela Kołowiecka (28:27)\n'
+      + '🥈 Karolina Sarnowska (29:03)\n'
+      + '🥉 Katrin Be (29:20)\n\n'
+      + 'Pierwsza trójka chłopaków 🏆\n'
+      + '🥇 Adam Wójcik (19:45) 🔥\n'
+      + '🥈 Przemek Słomiński (20:39)\n'
+      + '🥉 Maciej Grochowski (21:32)\n\n'
+      + '❄️ We wtorek pojawi się klasyfikacja [Zimowego Grand Prix – 9 × Kopa Cwila](regulamin.html#grand-prix) po pierwszym biegu (zimowego na razie głównie z nazwy 😂).\n\n'
+      + 'Foto: Magdalena Perchaluk – RunFoto 📸 ❤️ Dzięki Magda – za kapitalne fotki!\n\n'
+      + 'Kto ma ochotę na kolejną rundę? Widzimy się za tydzień – w niedzielę 27 grudnia o 11:00! 💪 **Edycja Sylwestrowa** 🍾 – szampan będzie się lał na mecie, ale najpierw dziewięć razy pod górkę! 🥂😉',
+  },
+  {
     data: '2026-12-17',
     tytul: 'Edycja Świąteczna, start Grand Prix i kalendarz do kwietnia',
     zajawka: 'W niedzielę 20 grudnia startuje Zimowe Grand Prix. Do tego pełna rozpiska edycji specjalnych aż do Prima Aprilis – będzie sportowo, świątecznie, smacznie i absurdalnie!',
