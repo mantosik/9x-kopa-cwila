@@ -5,6 +5,7 @@
 //
 // Liczba wolontariuszy i notki nie są na enduhub – skrypt zachowuje wartości
 // wpisane wcześniej ręcznie w dane/wyniki.js (pola "wolontariusze", "bezRekordow", "uwaga").
+// Zachowuje też całe biegi, których na enduhub (jeszcze) nie ma, np. wpisane ręcznie.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +21,10 @@ const KLUBY = {
   teamzabieganiedni: 'Team Zabiegane Dni',
 };
 // Ujednolicenie imion i nazwisk, gdyby ktoś był zapisany różnie: 'Zapis na enduhub': 'Poprawny zapis'
-const IMIONA = {};
+const IMIONA = {
+  'Małgorzata Antosik': 'Gosia Antosik',
+  'Monika Wasilewska': 'Monika Wasilewicz',
+};
 
 const pobierz = async (url) => {
   const odp = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (gorskie5km importer)' } });
@@ -67,34 +71,42 @@ function parsujBieg(html) {
 }
 
 const RECZNE = ['wolontariusze', 'bezRekordow', 'uwaga'];
-function wczytajReczne() {
-  if (!existsSync(PLIK)) return {};
+function wczytajZapisane() {
+  if (!existsSync(PLIK)) return [];
   const ctx = { window: {} };
   vm.runInNewContext(readFileSync(PLIK, 'utf8'), ctx);
-  return Object.fromEntries((ctx.window.WYNIKI || []).map((b) =>
-    [b.nr, Object.fromEntries(RECZNE.filter((k) => b[k] != null).map((k) => [k, b[k]]))]));
+  return ctx.window.WYNIKI || [];
 }
+
+const zapisane = wczytajZapisane();
+const reczne = Object.fromEntries(zapisane.map((b) =>
+  [b.data, Object.fromEntries(RECZNE.filter((k) => b[k] != null).map((k) => [k, b[k]]))]));
 
 const lista = await pobierz(LISTA);
 // Adres edycji: /pl/wyniki/bieganie/RRRR/MM/DD/gorskie-5-km-9-x-kopa-cwila-NR,ID/
 // Zapis bywa różny ("5-km" albo "5km", z numerem edycji albo bez), więc numer
 // edycji wynika z kolejności dat, a nie z adresu.
 const WZOR_EDYCJI = /href="(\/pl\/wyniki\/bieganie\/(\d{4})\/(\d\d)\/(\d\d)\/gorskie-5-?km-9-x-kopa-cwila(?:-\d+)?,\d+\/)"/g;
-const edycje = [...new Map([...lista.matchAll(WZOR_EDYCJI)].map((m) =>
-  [m[1], { url: BASE + m[1], data: `${m[2]}-${m[3]}-${m[4]}` }])).values()]
+const zEnduhub = [...new Map([...lista.matchAll(WZOR_EDYCJI)].map((m) =>
+  [m[1], { url: BASE + m[1], data: `${m[2]}-${m[3]}-${m[4]}` }])).values()];
+const edycje = [...zEnduhub, ...zapisane.filter((b) => !zEnduhub.some((e) => e.data === b.data)).map((b) => ({ data: b.data, zapisany: b }))]
   .sort((a, b) => a.data.localeCompare(b.data))
   .map((e, i) => ({ ...e, nr: i + 1 }));
 
 if (lista.includes('page=2')) console.warn('! Lista zawodów ma więcej stron – sprawdź, czy wszystkie edycje zostały pobrane.');
 
-const reczne = wczytajReczne();
 const biegi = [];
 for (const e of edycje) {
+  if (e.zapisany) {
+    console.log(`#${e.nr}  ${e.data}  brak na enduhub – zostają wyniki z pliku`);
+    biegi.push({ ...e.zapisany, nr: e.nr });
+    continue;
+  }
   const html = await pobierz(e.url);
   if (/page=\d/.test(html)) console.warn(`! Bieg #${e.nr} ma kilka stron wyników – pobrano tylko pierwszą.`);
   const wyniki = parsujBieg(html);
   console.log(`#${e.nr}  ${e.data}  ${wyniki.length} osób`);
-  biegi.push({ nr: e.nr, data: e.data, ...reczne[e.nr], zrodlo: e.url, wyniki });
+  biegi.push({ nr: e.nr, data: e.data, ...reczne[e.data], zrodlo: e.url, wyniki });
   await czekaj(800);
 }
 
