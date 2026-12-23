@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Biuro · Górskie 5km</title>
+  <!-- Aplikacja dla wolontariuszy: zapisy i czasy na miejscu, działa bez internetu.
+       Niczego nie zmienia na stronie – wynik to plik CSV wysyłany organizatorowi. -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Biuro 5km">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0E3B27">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="biuro.css">
+  <script src="../dane/ustawienia.js" defer></script>
+  <script src="../dane/wyniki.js" defer></script>
+  <script src="../assets/js/wspolne.js" defer></script>
+  <script src="biuro.js" defer></script>
+</head>
+<body>
+  <header class="pasek">
+    <div class="pasek__gora">
+      <div class="pasek__tytul">
+        <span class="znak">9×</span>
+        <span><strong>Biuro zawodów</strong><small id="bieg-opis"></small></span>
+      </div>
+      <span class="status" id="status"></span>
+    </div>
+    <nav class="karty" aria-label="Ekrany">
+      <button class="karta" data-karta="zapisy">Zapisy <span class="licznik" id="licznik-zapisy"></span></button>
+      <button class="karta" data-karta="meta">Meta <span class="licznik" id="licznik-meta"></span></button>
+      <button class="karta" data-karta="podsumowanie">Podsumowanie</button>
+    </nav>
+  </header>
+
+  <main class="tresc">
+    <div class="komunikat komunikat--uwaga" id="stary-bieg" hidden></div>
+
+    <!-- ========== ZAPISY ========== -->
+    <section class="ekran" id="ekran-zapisy">
+      <div class="komunikat" id="edycja-specjalna" hidden></div>
+      <label class="szukaj">
+        <span class="ukryte">Imię lub nazwisko</span>
+        <input type="search" id="szukaj" placeholder="Wpisz imię lub nazwisko…" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+      </label>
+      <div class="podpowiedzi" id="podpowiedzi"></div>
+
+      <h2 class="naglowek-listy">Zapisani <span id="ile-zapisanych"></span></h2>
+      <div class="lista" id="lista-zapisanych"></div>
+      <p class="pusto" id="brak-zapisanych">Nikt się jeszcze nie zapisał. Wpisz imię lub nazwisko powyżej.</p>
+    </section>
+
+    <!-- ========== META ========== -->
+    <section class="ekran" id="ekran-meta" hidden>
+      <label class="szukaj">
+        <span class="ukryte">Szukaj na liście</span>
+        <input type="search" id="szukaj-meta" placeholder="Szukaj na liście…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+      </label>
+      <h2 class="naglowek-listy">Czekają na czas <span id="ile-bez-czasu"></span></h2>
+      <div class="lista" id="lista-bez-czasu"></div>
+      <h2 class="naglowek-listy">Z czasem <span id="ile-z-czasem"></span></h2>
+      <div class="lista" id="lista-z-czasem"></div>
+      <p class="pusto" id="brak-meta">Najpierw zapisz uczestników na ekranie „Zapisy”.</p>
+    </section>
+
+    <!-- ========== PODSUMOWANIE ========== -->
+    <section class="ekran" id="ekran-podsumowanie" hidden>
+      <div class="panel">
+        <div class="pola">
+          <label class="pole">Bieg nr
+            <input type="number" id="pole-nr" inputmode="numeric" min="1">
+          </label>
+          <label class="pole">Data
+            <input type="date" id="pole-data">
+          </label>
+          <div class="pole">Wolontariusze
+            <div class="licznik-pole">
+              <button type="button" class="przycisk przycisk--kwadrat" id="wol-minus" aria-label="Mniej">−</button>
+              <span id="wol-ile"></span>
+              <button type="button" class="przycisk przycisk--kwadrat" id="wol-plus" aria-label="Więcej">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="statystyki" id="statystyki"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Wyślij wyniki organizatorowi</h2>
+        <p class="drobny">Plik CSV (otwiera się w Excelu i Numbers). „Wyślij” otwiera okno udostępniania: Mail, AirDrop albo Pliki. Mail bez internetu poczeka w skrzynce nadawczej i wyśle się sam.</p>
+        <div class="komunikat komunikat--uwaga" id="ostrzezenie-eksport" hidden></div>
+        <div class="przyciski">
+          <button type="button" class="przycisk przycisk--glowny" id="wyslij">Wyślij plik</button>
+          <button type="button" class="przycisk" id="pobierz">Zapisz plik na urządzeniu</button>
+        </div>
+        <p class="drobny" id="wyslano"></p>
+      </div>
+
+      <div class="panel">
+        <h2>Wyniki wstępne</h2>
+        <p class="drobny">Tylko do ogłoszenia na miejscu. Oficjalne wyniki pojawią się na stronie.</p>
+        <div class="ranking" id="ranking"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Nowy bieg</h2>
+        <p class="drobny">Zamyka ten bieg i czyści listę. Poprzednie biegi zostają na tym urządzeniu niżej, więc można je wysłać ponownie.</p>
+        <button type="button" class="przycisk przycisk--ostrozny" id="nowy-bieg">Zacznij nowy bieg</button>
+        <div class="lista lista--archiwum" id="archiwum"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Dodawanie / edycja osoby -->
+  <dialog class="okno" id="okno-osoba">
+    <form method="dialog" id="form-osoba">
+      <h2 id="osoba-tytul">Nowa osoba</h2>
+      <label class="pole">Imię i nazwisko
+        <input type="text" id="osoba-imie" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" required>
+      </label>
+      <div class="pole">Płeć
+        <div class="wybor">
+          <label><input type="radio" name="plec" value="K" required><span>Kobieta</span></label>
+          <label><input type="radio" name="plec" value="M"><span>Mężczyzna</span></label>
+        </div>
+      </div>
+      <label class="pole">Klub <small>(opcjonalnie)</small>
+        <input type="text" id="osoba-klub" list="kluby" autocomplete="off" autocorrect="off" spellcheck="false">
+      </label>
+      <label class="pole">Uwagi <small>(opcjonalnie, np. czapka Mikołaja, para)</small>
+        <input type="text" id="osoba-uwagi" autocomplete="off">
+      </label>
+      <p class="blad" id="osoba-blad"></p>
+      <div class="przyciski przyciski--okno">
+        <button type="button" class="przycisk przycisk--ostrozny" id="osoba-usun">Usuń z listy</button>
+        <span class="odstep"></span>
+        <button type="button" class="przycisk" id="osoba-anuluj">Anuluj</button>
+        <button type="submit" class="przycisk przycisk--glowny">Zapisz</button>
+      </div>
+    </form>
+  </dialog>
+  <datalist id="kluby"></datalist>
+
+  <!-- Wpisywanie czasu -->
+  <dialog class="okno okno--czas" id="okno-czas">
+    <div class="czas">
+      <h2 id="czas-imie"></h2>
+      <p class="drobny" id="czas-info"></p>
+      <output class="czas__ekran" id="czas-ekran"></output>
+      <p class="czas__ostrzezenie" id="czas-ostrzezenie"></p>
+      <div class="klawiatura" id="klawiatura">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" data-k="c" class="klawisz--funkcja">Wyczyść</button><button type="button" data-k="0">0</button><button type="button" data-k="b" class="klawisz--funkcja" aria-label="Cofnij">⌫</button>
+      </div>
+      <div class="przyciski przyciski--okno">
+        <button type="button" class="przycisk przycisk--ostrozny" id="czas-usun">Usuń czas</button>
+        <span class="odstep"></span>
+        <button type="button" class="przycisk" id="czas-anuluj">Anuluj</button>
+        <button type="button" class="przycisk przycisk--glowny" id="czas-zapisz">Zapisz</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

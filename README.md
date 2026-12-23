@@ -29,6 +29,8 @@ assets/
   js/strony/           logika poszczególnych podstron
   img/                 favicon, obrazek podglądu linku, zdjęcia
 
+biuro/                 aplikacja dla wolontariuszy (zapisy i czasy, działa bez internetu)
+
 narzedzia/
   pobierz-z-enduhub.mjs  pobieranie wyników z enduhub.com
   social-card.html       źródło obrazka podglądu linku
@@ -80,6 +82,19 @@ Format jednego biegu:
 - `czas`: `mm:ss`
 
 Kolejność wyników nie ma znaczenia. Najbliższy bieg to data ostatniego biegu w `wyniki.js` + 7 dni.
+
+## Biuro zawodów (aplikacja dla wolontariuszy)
+
+`biuro/` to aplikacja na iPada do zapisów na miejscu i wpisywania czasów po biegu. Nie ma jej w menu i nie jest indeksowana.
+
+- **Przygotowanie:** z internetem otwórz `/biuro/` w Safari → Udostępnij → „Do ekranu początkowego”. Od tej chwili działa bez sieci (status w prawym górnym rogu: „działa bez internetu”). Otwarta z internetem pobiera aktualną listę biegaczy.
+- **Zapisy:** wpisz kilka liter, a aplikacja podpowie biegaczy z `dane/wyniki.js` z tym samym zapisem imienia, klubem i płcią. Nowa osoba to „+ Nowa osoba”.
+- **Meta:** dotknij osoby i wpisz czas na klawiaturze (`2413` → 24:13).
+- **Podsumowanie:** liczba wolontariuszy, wyniki wstępne i „Wyślij plik” (Mail, AirDrop, Pliki) – plik CSV ze średnikami: imię i nazwisko, płeć, klub, czas, uwagi.
+
+Aplikacja tylko czyta dane strony i niczego na niej nie zmienia: dane zostają na iPadzie, a organizator sam przenosi wyniki z pliku. Po zmianie listy plików w `biuro/sw.js` podbij tam `WERSJA`.
+
+Test lokalny: `python3 -m http.server` w katalogu repo i `http://localhost:8000/biuro/` (tryb offline działa tylko przez `localhost` albo HTTPS, nie przy otwieraniu pliku podwójnym kliknięciem).
 
 ## Publikacja
 
