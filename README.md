@@ -85,7 +85,7 @@ Kolejność wyników nie ma znaczenia. Najbliższy bieg to data ostatniego biegu
 
 ## Biuro zawodów (aplikacja dla wolontariuszy)
 
-`biuro/` to aplikacja na iPada do zapisów na miejscu i wpisywania czasów po biegu. Nie ma jej w menu i nie jest indeksowana.
+`biuro/` to aplikacja na iPada (działa też na telefonie) do zapisów na miejscu i wpisywania czasów po biegu. Nie ma jej w menu i nie jest indeksowana.
 
 - **Przygotowanie:** z internetem otwórz `/biuro/` w Safari → Udostępnij → „Do ekranu początkowego”. Od tej chwili działa bez sieci (status w prawym górnym rogu: „działa bez internetu”). Otwarta z internetem pobiera aktualną listę biegaczy.
 - **Zapisy:** wpisz kilka liter, a aplikacja podpowie biegaczy z `dane/wyniki.js` z tym samym zapisem imienia, klubem i płcią. Nowa osoba to „+ Nowa osoba”.

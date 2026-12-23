@@ -133,7 +133,9 @@
 
   function rysuj() {
     const zCzasem = stan.osoby.filter((o) => o.czas);
-    $('#bieg-opis').textContent = `Bieg #${stan.nr} · ${dataTekst(stan.data)}`;
+    // Na telefonie bez roku (klasa .szeroki), żeby nagłówek się mieścił
+    const d = new Date(S.dataISO(stan.data));
+    $('#bieg-opis').innerHTML = `Bieg #${stan.nr} · ${esc(S.formatData(d, false))}<span class="szeroki"> ${d.getUTCFullYear()}</span>`;
     $('#licznik-zapisy').textContent = stan.osoby.length || '';
     $('#licznik-meta').textContent = stan.osoby.length ? `${zCzasem.length}/${stan.osoby.length}` : '';
 
@@ -522,9 +524,11 @@
     const online = navigator.onLine;
     const el = $('#status');
     const o = dane.ostatni;
-    el.textContent = (online ? 'Online' : 'Offline') + ' · ' + (gotowyOffline ? 'działa bez internetu' : 'jeszcze nie działa bez internetu');
+    // Na telefonie widać tylko "Online"/"Offline" – gotowość do pracy bez sieci pokazuje kolor kropki
+    el.innerHTML = (online ? 'Online' : 'Offline') + `<span class="szeroki"> · ${gotowyOffline ? 'działa bez internetu' : 'jeszcze nie działa bez internetu'}</span>`;
     el.className = 'status' + (gotowyOffline ? ' status--ok' : ' status--uwaga');
-    el.title = o ? `Lista biegaczy: wyniki do biegu #${o.nr} (${S.formatData(o.data)})` : '';
+    el.title = (gotowyOffline ? 'Działa bez internetu' : 'Jeszcze nie działa bez internetu') +
+      (o ? `. Lista biegaczy: wyniki do biegu #${o.nr} (${S.formatData(o.data)})` : '');
   }
   window.addEventListener('online', rysujStatus);
   window.addEventListener('offline', rysujStatus);
