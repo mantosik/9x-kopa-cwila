@@ -253,8 +253,12 @@
     const archiwum = czytaj(KLUCZ_ARCHIWUM, []);
     $('#archiwum').innerHTML = archiwum.map((a, n) => `
       <div class="wiersz wiersz--archiwum">
-        <span class="wiersz__imie">Bieg #${a.nr} · ${esc(dataTekst(a.data))}<small>${a.osoby.length} osób · ${a.wyslano ? 'wysłano ' + esc(dzienIGodzina(a.wyslano)) : 'nie wysłano'}</small></span>
-        <button type="button" class="przycisk" data-wyslij-archiwum="${n}">Wyślij ponownie</button>
+        <span class="wiersz__imie">Bieg #${a.nr} · ${esc(dataTekst(a.data))}<small>${a.osoby.length} osób · ${a.wyslano ? 'wysłano ' + esc(dzienIGodzina(a.wyslano)) : '<span class="niewyslany">nie wysłano</span>'}</small></span>
+        <span class="wiersz__akcje">
+          <button type="button" class="przycisk" data-archiwum="podglad" data-n="${n}">Podgląd</button>
+          <button type="button" class="przycisk" data-archiwum="wyslij" data-n="${n}">${a.wyslano ? 'Wyślij ponownie' : 'Wyślij'}</button>
+          <button type="button" class="przycisk przycisk--ostrozny" data-archiwum="usun" data-n="${n}">Usuń</button>
+        </span>
       </div>`).join('');
   }
 
@@ -431,15 +435,16 @@
   $('#wol-plus').addEventListener('click', () => { stan.wolontariusze++; zapisz(); });
 
   // CSV: średnik + BOM, żeby Excel po polsku od razu dobrze otworzył
-  function csv(s) {
-    const pole = (v) => (/[;"\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v);
+  // Wiersze pliku (to samo widać w podglądzie): najpierw z czasem od najszybszych, potem bez czasu
+  const NAGLOWKI = ['Imię i nazwisko', 'Płeć', 'Klub', 'Czas', 'Uwagi'];
+  function wierszePliku(s) {
     const zCzasem = s.osoby.filter((o) => o.czas).sort((a, b) => sekundy(a.czas) - sekundy(b.czas));
     const bez = s.osoby.filter((o) => !o.czas).sort(poImieniu);
-    const wiersze = [
-      ['Imię i nazwisko', 'Płeć', 'Klub', 'Czas', 'Uwagi'],
-      ...[...zCzasem, ...bez].map((o) => [o.imie, o.plec, o.klub, o.czas, o.uwagi]),
-    ];
-    return '﻿' + wiersze.map((w) => w.map((x) => pole(String(x ?? ''))).join(';')).join('\r\n') + '\r\n';
+    return [...zCzasem, ...bez].map((o) => [o.imie, o.plec, o.klub, o.czas, o.uwagi]);
+  }
+  function csv(s) {
+    const pole = (v) => (/[;"\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v);
+    return '\ufeff' + [NAGLOWKI, ...wierszePliku(s)].map((w) => w.map((x) => pole(String(x ?? ''))).join(';')).join('\r\n') + '\r\n';
   }
 
   function opis(s) {
@@ -484,15 +489,41 @@
     if (!stan.osoby.length) { toast('Lista jest pusta'); return; }
     pobierz(plik(stan));
   });
+  // Podgląd pliku: dokładnie te wiersze, które trafią do CSV
+  const oknoPodglad = $('#okno-podglad');
+  function podglad(s) {
+    const z = s.osoby.filter((o) => o.czas).length;
+    $('#podglad-tytul').textContent = `Bieg #${s.nr} · ${dataTekst(s.data)}`;
+    $('#podglad-info').textContent = `${s.osoby.length} osób (z czasem: ${z}) · wolontariusze: ${s.wolontariusze} · ` +
+      (s.wyslano ? 'wysłano ' + dzienIGodzina(s.wyslano) : 'nie wysłano');
+    const wiersze = wierszePliku(s);
+    $('#podglad-tabela').innerHTML = !wiersze.length ? '<p class="pusto">Brak osób.</p>'
+      : `<table><thead><tr>${NAGLOWKI.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${
+        wiersze.map((w) => `<tr>${w.map((x, i) => `<td${i === 3 ? ' class="czas-kom"' : ''}>${esc(x || (i === 3 ? '–' : ''))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    oknoPodglad.showModal();
+  }
+  $('#podglad-zamknij').addEventListener('click', () => oknoPodglad.close());
+  $('#podglad').addEventListener('click', () => podglad(stan));
+
   $('#archiwum').addEventListener('click', async (e) => {
-    const b = e.target.closest('[data-wyslij-archiwum]');
+    const b = e.target.closest('[data-archiwum]');
     if (!b) return;
     const archiwum = czytaj(KLUCZ_ARCHIWUM, []);
-    const a = archiwum[+b.dataset.wyslijArchiwum];
-    if (a && await wyslij(a)) {
-      a.wyslano = Date.now();
-      localStorage.setItem(KLUCZ_ARCHIWUM, JSON.stringify(archiwum));
-      rysujPodsumowanie();
+    const n = +b.dataset.n;
+    const a = archiwum[n];
+    if (!a) return;
+    const zapiszArchiwum = () => { localStorage.setItem(KLUCZ_ARCHIWUM, JSON.stringify(archiwum)); rysujPodsumowanie(); };
+    if (b.dataset.archiwum === 'podglad') podglad(a);
+    else if (b.dataset.archiwum === 'wyslij') {
+      if (await wyslij(a)) { a.wyslano = Date.now(); zapiszArchiwum(); }
+    } else if (b.dataset.archiwum === 'usun') {
+      const pytanie = a.wyslano
+        ? `Usunąć bieg #${a.nr} (${dataTekst(a.data)}) z tego urządzenia?`
+        : `Plik z biegu #${a.nr} (${dataTekst(a.data)}) NIE został wysłany. Usunąć go na zawsze? Tego nie da się cofnąć.`;
+      if (!confirm(pytanie)) return;
+      archiwum.splice(n, 1);
+      zapiszArchiwum();
+      toast(`Usunięto bieg #${a.nr}`);
     }
   });
 

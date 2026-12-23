@@ -95,6 +95,7 @@
         <div class="przyciski">
           <button type="button" class="przycisk przycisk--glowny" id="wyslij">Wyślij plik</button>
           <button type="button" class="przycisk" id="pobierz">Zapisz plik na urządzeniu</button>
+          <button type="button" class="przycisk" id="podglad">Podgląd pliku</button>
         </div>
         <p class="drobny" id="wyslano"></p>
       </div>
@@ -107,7 +108,7 @@
 
       <div class="panel">
         <h2>Nowy bieg</h2>
-        <p class="drobny">Zamyka ten bieg i czyści listę. Poprzednie biegi zostają na tym urządzeniu niżej, więc można je wysłać ponownie.</p>
+        <p class="drobny">Zamyka ten bieg i czyści listę. Poprzednie biegi zostają na tym urządzeniu niżej: można je obejrzeć, wysłać ponownie albo usunąć.</p>
         <button type="button" class="przycisk przycisk--ostrozny" id="nowy-bieg">Zacznij nowy bieg</button>
         <div class="lista lista--archiwum" id="archiwum"></div>
       </div>
@@ -164,6 +165,19 @@
         <span class="odstep"></span>
         <button type="button" class="przycisk" id="czas-anuluj">Anuluj</button>
         <button type="button" class="przycisk przycisk--glowny" id="czas-zapisz">Zapisz</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Podgląd pliku -->
+  <dialog class="okno okno--podglad" id="okno-podglad">
+    <div class="podglad">
+      <h2 id="podglad-tytul"></h2>
+      <p class="drobny" id="podglad-info"></p>
+      <div class="podglad__tabela" id="podglad-tabela"></div>
+      <div class="przyciski przyciski--okno">
+        <span class="odstep"></span>
+        <button type="button" class="przycisk przycisk--glowny" id="podglad-zamknij">Zamknij</button>
       </div>
     </div>
   </dialog>

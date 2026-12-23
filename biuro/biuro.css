@@ -150,6 +150,18 @@ h1, h2, h3, p { margin: 0; }
 .ranking__imie { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .ranking__czas { font-family: var(--mono); font-weight: 600; }
 .lista--archiwum:not(:empty) { margin-top: 6px; }
+.wiersz__akcje { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.wiersz__akcje .przycisk { min-height: 48px; padding: 8px 16px; font-size: 16px; }
+.niewyslany { color: var(--brakuje); font-weight: 700; }
+
+.okno--podglad { width: min(820px, calc(100vw - 32px)); }
+.podglad { display: flex; flex-direction: column; gap: 12px; }
+.podglad__tabela { overflow: auto; max-height: 60dvh; border: 1px solid var(--linia); border-radius: var(--promien); }
+.podglad__tabela table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.podglad__tabela th, .podglad__tabela td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--linia); white-space: nowrap; }
+.podglad__tabela th { position: sticky; top: 0; background: var(--tlo); font-size: 13px; color: var(--szary); }
+.podglad__tabela tr:last-child td { border-bottom: 0; }
+.podglad__tabela .czas-kom { font-family: var(--mono); font-weight: 600; }
 
 .pole, .pole input { min-width: 0; }
 /* iOS Safari: systemowe pole daty ma własną minimalną szerokość i wyjeżdża poza ekran */
@@ -232,7 +244,10 @@ h1, h2, h3, p { margin: 0; }
   .wiersz__imie { font-size: 18px; grid-column: 1; }
   .wiersz__odznaki { grid-column: 1; grid-row: 2; justify-content: flex-start; }
   .wiersz__odznaki:empty { display: none; }
-  .wiersz__plec, .wiersz__czas, .wiersz--archiwum .przycisk { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .wiersz__plec, .wiersz__czas { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .wiersz--archiwum { grid-template-columns: 1fr; }
+  .wiersz__akcje { grid-column: 1; justify-content: stretch; }
+  .wiersz__akcje .przycisk { flex: 1 1 auto; }
   .wiersz__czas { font-size: 21px; min-width: 0; }
 
   .panel { padding: 16px; border-radius: 16px; }
