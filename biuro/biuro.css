@@ -152,9 +152,15 @@ h1, h2, h3, p { margin: 0; }
 .lista--archiwum:not(:empty) { margin-top: 6px; }
 
 .pole, .pole input { min-width: 0; }
+/* iOS Safari: systemowe pole daty ma własną minimalną szerokość i wyjeżdża poza ekran */
+.pole input[type="date"] {
+  -webkit-appearance: none; appearance: none;
+  display: block; width: 100%; max-width: 100%; min-height: 56px;
+}
+.pole input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
 
 @media (max-width: 700px) {
-  .pola { grid-template-columns: 1fr auto; }
+  .pola { grid-template-columns: minmax(0, 1fr) auto; }
   .pola > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
   .statystyki { grid-template-columns: repeat(3, 1fr); }
   .ranking { grid-template-columns: 1fr; }
